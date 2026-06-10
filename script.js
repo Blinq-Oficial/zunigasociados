@@ -48,6 +48,141 @@ const initMenu = () => {
   });
 };
 
+const initSplitWords = () => {
+  document.querySelectorAll("[data-split-words]").forEach((element) => {
+    const text = element.textContent?.trim();
+    if (!text || element.dataset.wordsReady === "true") return;
+
+    element.textContent = "";
+    text.split(/\s+/).forEach((word, index) => {
+      const span = document.createElement("span");
+      span.className = "word";
+      span.style.setProperty("--word-index", index);
+      span.textContent = word;
+      element.appendChild(span);
+      if (index < text.split(/\s+/).length - 1) {
+        element.append(" ");
+      }
+    });
+    element.dataset.wordsReady = "true";
+  });
+};
+
+const initEtherealCanvas = () => {
+  const canvas = document.querySelector("#etherealCanvas");
+  const hero = document.querySelector(".hero");
+  if (!canvas || !hero || reduceMotion) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const particles = [];
+  const beams = [];
+  const particleCount = 130;
+  const beamCount = 9;
+  let width = 0;
+  let height = 0;
+  let frameId;
+
+  const resize = () => {
+    const rect = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const resetParticle = (particle) => {
+    particle.x = Math.random() * width;
+    particle.y = Math.random() * height;
+    particle.radius = Math.random() * 1.8 + 0.25;
+    particle.vx = (Math.random() - 0.5) * 0.18;
+    particle.vy = -(Math.random() * 0.28 + 0.04);
+    particle.alpha = Math.random() * 0.42 + 0.08;
+    particle.phase = Math.random() * Math.PI * 2;
+  };
+
+  const resetBeam = (beam, index) => {
+    beam.x = -width * 0.45 + index * (width / Math.max(1, beamCount - 2));
+    beam.y = height * (Math.random() * 0.8 + 0.05);
+    beam.speed = Math.random() * 0.38 + 0.18;
+    beam.width = Math.random() * 72 + 42;
+    beam.alpha = Math.random() * 0.13 + 0.06;
+    beam.phase = Math.random() * Math.PI * 2;
+  };
+
+  resize();
+
+  for (let i = 0; i < particleCount; i++) {
+    const particle = {};
+    resetParticle(particle);
+    particles.push(particle);
+  }
+
+  for (let i = 0; i < beamCount; i++) {
+    const beam = {};
+    resetBeam(beam, i);
+    beams.push(beam);
+  }
+
+  const draw = (time) => {
+    ctx.clearRect(0, 0, width, height);
+
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+    gradient.addColorStop(0, "rgba(243, 193, 120, 0.08)");
+    gradient.addColorStop(0.42, "rgba(255, 255, 255, 0.03)");
+    gradient.addColorStop(1, "rgba(127, 146, 125, 0.09)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.translate(width * 0.52, height * 0.5);
+    ctx.rotate((-27 * Math.PI) / 180);
+    ctx.translate(-width * 0.52, -height * 0.5);
+
+    beams.forEach((beam, index) => {
+      beam.x += beam.speed;
+      beam.y += Math.sin(time * 0.001 + beam.phase) * 0.18;
+      if (beam.x > width * 1.28) resetBeam(beam, index);
+
+      const beamGradient = ctx.createLinearGradient(beam.x - beam.width, 0, beam.x + beam.width, 0);
+      beamGradient.addColorStop(0, "rgba(255,255,255,0)");
+      beamGradient.addColorStop(0.5, `rgba(255, 241, 214, ${beam.alpha})`);
+      beamGradient.addColorStop(1, "rgba(255,255,255,0)");
+
+      ctx.fillStyle = beamGradient;
+      ctx.fillRect(beam.x - beam.width, -height * 0.25, beam.width * 2, height * 1.5);
+    });
+    ctx.restore();
+
+    particles.forEach((particle) => {
+      particle.phase += 0.018;
+      particle.x += particle.vx + Math.sin(particle.phase) * 0.04;
+      particle.y += particle.vy;
+      if (particle.y < -12 || particle.x < -24 || particle.x > width + 24) resetParticle(particle);
+
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255, 244, 226, ${particle.alpha * (0.65 + Math.sin(particle.phase) * 0.25)})`;
+      ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    frameId = requestAnimationFrame(draw);
+  };
+
+  frameId = requestAnimationFrame(draw);
+  window.addEventListener("resize", resize, { passive: true });
+
+  return () => {
+    window.removeEventListener("resize", resize);
+    cancelAnimationFrame(frameId);
+  };
+};
+
 const initReveal = () => {
   const items = document.querySelectorAll(".reveal");
   if (!items.length || reduceMotion) {
@@ -198,8 +333,10 @@ window.addEventListener("scroll", setScrollState, { passive: true });
 
 document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
+  initSplitWords();
   refreshIcons();
   setScrollState();
+  initEtherealCanvas();
   initMenu();
   initReveal();
   initActiveNav();

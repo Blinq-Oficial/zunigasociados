@@ -38,6 +38,7 @@
 
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
+        <a href="#impacto">Impacto</a>
         <a href="#metodo">Método</a>
         <a href="#experiencia">Experiencia</a>
         <a href="#contacto">Contacto</a>
@@ -55,6 +56,7 @@
 
     <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
       <a href="#servicios">Servicios</a>
+      <a href="#impacto">Impacto</a>
       <a href="#metodo">Método</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#contacto">Contacto</a>
@@ -67,6 +69,7 @@
     <main id="inicio">
       <section class="hero" aria-labelledby="heroTitle">
         <img class="hero-image" src="assets/queretaro-hero.jpg" alt="Arquitectura histórica de Querétaro" width="2200" height="1532" />
+        <canvas class="ethereal-canvas" id="etherealCanvas" aria-hidden="true"></canvas>
         <div class="hero-veil" aria-hidden="true"></div>
         <div class="glass-lines" aria-hidden="true">
           <span></span>
@@ -77,7 +80,7 @@
         <div class="hero-layout">
           <div class="hero-panel glass-shell reveal">
             <p class="eyebrow">Despacho jurídico en Querétaro</p>
-            <h1 id="heroTitle">Estrategia legal clara para decisiones importantes.</h1>
+            <h1 id="heroTitle" data-split-words>Estrategia legal clara para decisiones importantes.</h1>
             <p class="hero-lede">
               Asesoría corporativa, contratos, litigio administrativo, amparo y protección de marca con atención directa de socios.
             </p>
@@ -144,6 +147,44 @@
             <p>
               La propuesta digital reorganiza la experiencia del despacho para que cada visitante entienda rápido qué hacen, cuándo contactarlos y por qué confiar. Menos fricción, más claridad y una presencia visual a la altura de una firma legal moderna.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="strategy-showcase section-pad" id="impacto" aria-labelledby="impactTitle">
+        <div class="showcase-copy reveal">
+          <p class="eyebrow">Impacto visual</p>
+          <h2 id="impactTitle" data-split-words>Una presencia digital que se siente precisa desde el primer scroll.</h2>
+          <p>
+            Inspirado en los stacks animados de 21st.dev, este bloque convierte las fortalezas del despacho en una pieza interactiva: cada tarjeta se separa, flota y revela una razón clara para contactar.
+          </p>
+        </div>
+
+        <div class="display-stack-wrap reveal" aria-label="Tarjetas animadas de valor">
+          <div class="layered-words" aria-hidden="true">
+            <span>RIGOR</span>
+            <span>CRITERIO</span>
+            <span>DEFENSA</span>
+          </div>
+          <div class="display-stack">
+            <article class="stack-card stack-card-one tilt-card">
+              <i data-lucide="scan-search" aria-hidden="true"></i>
+              <strong>Diagnóstico fino</strong>
+              <p>Lectura rápida de riesgos, documentos y urgencias.</p>
+              <small>Primer contacto</small>
+            </article>
+            <article class="stack-card stack-card-two tilt-card">
+              <i data-lucide="route" aria-hidden="true"></i>
+              <strong>Ruta estratégica</strong>
+              <p>Alternativas claras antes de iniciar una acción legal.</p>
+              <small>Planeación</small>
+            </article>
+            <article class="stack-card stack-card-three tilt-card">
+              <i data-lucide="shield" aria-hidden="true"></i>
+              <strong>Defensa ejecutable</strong>
+              <p>Contratos, escritos y seguimiento con trazabilidad.</p>
+              <small>Ejecución</small>
+            </article>
           </div>
         </div>
       </section>
