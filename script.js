@@ -617,6 +617,91 @@ const initHeroParallax = () => {
   });
 };
 
+const initCustomCursor = () => {
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  if (isTouchDevice) return;
+
+  const container = document.querySelector("#customCursorContainer");
+  const dot = document.querySelector("#customCursorDot");
+  const ring = document.querySelector("#customCursorRing");
+  const trailDots = document.querySelectorAll(".cursor-trail-dot");
+
+  if (!container || !dot || !ring) return;
+
+  document.body.classList.add("has-custom-cursor");
+
+  let mouseX = -100;
+  let mouseY = -100;
+  let ringX = -100;
+  let ringY = -100;
+
+  const trailPoints = Array.from({ length: trailDots.length }, () => ({ x: -100, y: -100 }));
+
+  window.addEventListener("pointermove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    
+    if (!container.classList.contains("active")) {
+      container.classList.add("active");
+    }
+  });
+
+  document.addEventListener("pointerleave", () => {
+    container.classList.remove("active");
+  });
+
+  document.addEventListener("pointerenter", () => {
+    container.classList.add("active");
+  });
+
+  const tick = () => {
+    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+    if (trailDots.length) {
+      trailPoints[0].x += (mouseX - trailPoints[0].x) * 0.35;
+      trailPoints[0].y += (mouseY - trailPoints[0].y) * 0.35;
+      trailDots[0].style.transform = `translate3d(${trailPoints[0].x}px, ${trailPoints[0].y}px, 0)`;
+
+      for (let i = 1; i < trailPoints.length; i++) {
+        trailPoints[i].x += (trailPoints[i - 1].x - trailPoints[i].x) * 0.35;
+        trailPoints[i].y += (trailPoints[i - 1].y - trailPoints[i].y) * 0.35;
+        trailDots[i].style.transform = `translate3d(${trailPoints[i].x}px, ${trailPoints[i].y}px, 0)`;
+      }
+    }
+
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  const interactiveSelectors = "a, button, [role='button'], .console-tab-btn, .service-trigger, .tab-btn, input, textarea, select";
+  
+  const addHoverClass = () => document.body.classList.add("cursor-hover");
+  const removeHoverClass = () => document.body.classList.remove("cursor-hover");
+
+  document.querySelectorAll(interactiveSelectors).forEach((el) => {
+    el.addEventListener("pointerenter", addHoverClass);
+    el.addEventListener("pointerleave", removeHoverClass);
+  });
+
+  document.addEventListener("pointerover", (e) => {
+    const target = e.target;
+    if (target && target.closest(interactiveSelectors)) {
+      addHoverClass();
+    }
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    const target = e.target;
+    if (target && target.closest(interactiveSelectors)) {
+      removeHoverClass();
+    }
+  });
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
   initSplitWords();
@@ -634,5 +719,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initServicesAccordion();
   initDashboard();
   initHeroParallax();
+  initCustomCursor();
 });
 
