@@ -328,11 +328,8 @@ const initContactForm = () => {
 };
 
 let scrollHighlightTargets = [];
-let horizontalSection = null;
-let horizontalTrack = null;
 
 const updateScrollEffects = () => {
-  const viewWidth = window.innerWidth;
   const viewHeight = window.innerHeight;
   const scrollY = window.scrollY;
 
@@ -341,102 +338,21 @@ const updateScrollEffects = () => {
     header.classList.toggle("scrolled", scrollY > 18);
   }
 
-  // 2. Horizontal Scroll Section Translation & Panel Progress
-  let translateAmount = 0;
-  if (horizontalSection && horizontalTrack && !reduceMotion) {
-    if (viewWidth >= 980) {
-      const rect = horizontalSection.getBoundingClientRect();
-      const scrollHeight = horizontalSection.scrollHeight;
-      const scrollDistance = scrollHeight - viewHeight;
-      const scrolled = -rect.top;
-
-      let pct = scrolled / scrollDistance;
-      pct = Math.max(0, Math.min(1, pct));
-
-      const maxTranslation = horizontalTrack.scrollWidth - viewWidth;
-      translateAmount = -pct * maxTranslation;
-      horizontalTrack.style.transform = `translate3d(${translateAmount}px, 0, 0)`;
-
-      // Set progress on each scroll panel
-      const panels = Array.from(horizontalSection.querySelectorAll(".scroll-panel"));
-      panels.forEach((panel, panelIndex) => {
-        // If the section is completely below the viewport, progress is 0
-        if (rect.top > viewHeight) {
-          panel.style.setProperty("--panel-progress", 0);
-          panel.classList.remove("panel-active");
-          return;
-        }
-        
-        // If the section is completely above the viewport, progress is 0
-        if (rect.bottom < 0) {
-          panel.style.setProperty("--panel-progress", 0);
-          panel.classList.remove("panel-active");
-          return;
-        }
-
-        const rectLeft = panelIndex * viewWidth + translateAmount;
-        let progress = (viewWidth - Math.abs(rectLeft)) / viewWidth;
-        progress = Math.max(0, Math.min(1, progress));
-        
-        // If the section is not yet stuck (rect.top > 0), scale progress by how much of the section is visible vertically
-        if (rect.top > 0) {
-          const verticalVisiblePct = (viewHeight - rect.top) / viewHeight;
-          progress = progress * Math.max(0, Math.min(1, verticalVisiblePct));
-        }
-
-        panel.style.setProperty("--panel-progress", progress);
-        
-        if (progress > 0.5) {
-          panel.classList.add("panel-active");
-        } else {
-          panel.classList.remove("panel-active");
-        }
-      });
-    } else {
-      horizontalTrack.style.transform = "none";
-      const panels = Array.from(horizontalSection.querySelectorAll(".scroll-panel"));
-      panels.forEach((panel) => {
-        panel.style.removeProperty("--panel-progress");
-        panel.classList.remove("panel-active");
-      });
-    }
-  }
-
-  // 3. Scroll Highlight Elements
+  // 2. Scroll Highlight Elements
   if (scrollHighlightTargets.length && !reduceMotion) {
     const triggerPoint = viewHeight * 0.85;
     const endPoint = viewHeight * 0.35;
 
-    // Cache list of panels if we are in desktop horizontal mode
-    let panels = [];
-    if (viewWidth >= 980 && horizontalSection) {
-      panels = Array.from(horizontalSection.querySelectorAll(".scroll-panel"));
-    }
-
     scrollHighlightTargets.forEach((target) => {
-      const horizontalPanel = target.closest(".scroll-panel");
-      if (horizontalPanel && viewWidth >= 980) {
-        const panelIndex = panels.indexOf(horizontalPanel);
-        if (panelIndex !== -1) {
-          // Exact mathematical left edge position of this panel in the viewport
-          const rectLeft = panelIndex * viewWidth + translateAmount;
-          const startX = viewWidth * 0.85;
-          const endX = viewWidth * 0.15;
-          let pct = (startX - rectLeft) / (startX - endX);
-          pct = Math.max(0, Math.min(1, pct));
-          target.style.setProperty("--highlight-pct", pct);
-        }
-      } else {
-        // Vertical scroll text highlighting
-        const rect = target.getBoundingClientRect();
-        let pct = (triggerPoint - rect.top) / (triggerPoint - endPoint);
-        pct = Math.max(0, Math.min(1, pct));
-        target.style.setProperty("--highlight-pct", pct);
-      }
+      // Vertical scroll text highlighting
+      const rect = target.getBoundingClientRect();
+      let pct = (triggerPoint - rect.top) / (triggerPoint - endPoint);
+      pct = Math.max(0, Math.min(1, pct));
+      target.style.setProperty("--highlight-pct", pct);
     });
   }
 
-  // 4. Timeline SVG Progress Line
+  // 3. Timeline SVG Progress Line
   const timelineContainer = document.querySelector(".timeline-container");
   const pathFill = document.querySelector("#timelinePathFill");
   if (timelineContainer && pathFill) {
@@ -451,8 +367,6 @@ const updateScrollEffects = () => {
 
 const initScrollEffects = () => {
   scrollHighlightTargets = document.querySelectorAll(".scroll-highlight");
-  horizontalSection = document.querySelector(".horizontal-scroll-section");
-  horizontalTrack = document.querySelector("#horizontalTrack");
 
   window.addEventListener("scroll", updateScrollEffects, { passive: true });
   window.addEventListener("resize", updateScrollEffects, { passive: true });
@@ -535,6 +449,89 @@ const initServicesAccordion = () => {
   }, { passive: true });
 };
 
+const initDashboard = () => {
+  const dashboard = document.querySelector("#legalDashboard");
+  if (!dashboard) return;
+
+  const tabButtons = dashboard.querySelectorAll(".console-tab-btn");
+  const metricValue = dashboard.querySelector("#dashboardMetricValue");
+  const statContracts = dashboard.querySelector("#statContracts");
+  const statAudits = dashboard.querySelector("#statAudits");
+  const chartLine = dashboard.querySelector("#chartLinePath");
+  const chartArea = dashboard.querySelector("#chartAreaPath");
+  
+  const point1 = dashboard.querySelector("#chartPoint1");
+  const point2 = dashboard.querySelector("#chartPoint2");
+  const point3 = dashboard.querySelector("#chartPoint3");
+
+  const tabData = {
+    corp: {
+      value: "98.4%",
+      contracts: "142",
+      audits: "100%",
+      lineD: "M 0 70 Q 75 40 150 50 T 300 20",
+      areaD: "M 0 100 L 0 70 Q 75 40 150 50 T 300 20 L 300 100 Z",
+      p1: "30%", p2: "50%", p3: "80%"
+    },
+    litig: {
+      value: "92.8%",
+      contracts: "58",
+      audits: "99.2%",
+      lineD: "M 0 85 Q 75 80 150 40 T 300 10",
+      areaD: "M 0 100 L 0 85 Q 75 80 150 40 T 300 10 L 300 100 Z",
+      p1: "15%", p2: "60%", p3: "90%"
+    },
+    marcas: {
+      value: "100%",
+      contracts: "216",
+      audits: "100%",
+      lineD: "M 0 95 Q 75 60 150 30 T 300 5",
+      areaD: "M 0 100 L 0 95 Q 75 60 150 30 T 300 5 L 300 100 Z",
+      p1: "5%", p2: "70%", p3: "95%"
+    }
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      const data = tabData[tab];
+      if (!data) return;
+
+      // Update active button state
+      tabButtons.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      // Animate text changes smoothly
+      [metricValue, statContracts, statAudits].forEach((el) => {
+        el.style.opacity = "0.3";
+      });
+
+      setTimeout(() => {
+        metricValue.textContent = data.value;
+        statContracts.textContent = data.contracts;
+        statAudits.textContent = data.audits;
+        
+        [metricValue, statContracts, statAudits].forEach((el) => {
+          el.style.opacity = "1";
+        });
+      }, 150);
+
+      // Update SVG path for chart
+      if (chartLine) chartLine.setAttribute("d", data.lineD);
+      if (chartArea) chartArea.setAttribute("d", data.areaD);
+
+      // Update points bottom offsets
+      if (point1) point1.style.bottom = data.p1;
+      if (point2) point2.style.bottom = data.p2;
+      if (point3) point3.style.bottom = data.p3;
+    });
+  });
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
   initSplitWords();
@@ -550,4 +547,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initPhilosophyTabs();
   initServicesAccordion();
+  initDashboard();
 });

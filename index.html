@@ -39,7 +39,6 @@
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
-        <a href="#impacto">Impacto</a>
         <a href="#metodo">Método</a>
         <a href="#abogados">Abogados</a>
         <a href="#contacto">Contacto</a>
@@ -58,7 +57,6 @@
     <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
       <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
-      <a href="#impacto">Impacto</a>
       <a href="#metodo">Método</a>
       <a href="#abogados">Abogados</a>
       <a href="#contacto">Contacto</a>
@@ -70,7 +68,6 @@
 
     <main id="inicio">
       <section class="hero" aria-labelledby="heroTitle">
-        <img class="hero-image" src="assets/queretaro-hero.jpg" alt="Arquitectura histórica de Querétaro" width="2200" height="1532" />
         <canvas class="ethereal-canvas" id="etherealCanvas" aria-hidden="true"></canvas>
         <div class="hero-veil" aria-hidden="true"></div>
         <div class="glass-lines" aria-hidden="true">
@@ -95,6 +92,74 @@
                 <i data-lucide="briefcase-business" aria-hidden="true"></i>
                 <span>Ver servicios</span>
               </a>
+            </div>
+          </div>
+
+          <!-- Interactive Legal Dashboard Console -->
+          <div class="hero-console-wrapper reveal">
+            <div class="hero-console tilt-card" id="legalDashboard">
+              <div class="console-header">
+                <div class="console-title">
+                  <i data-lucide="shield-check" aria-hidden="true"></i>
+                  <span>Consola de Certidumbre</span>
+                </div>
+                <div class="live-dot-wrap">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span class="live-label">Monitoreo Activo</span>
+                </div>
+              </div>
+              
+              <div class="console-tabs" role="tablist">
+                <button class="console-tab-btn active" role="tab" aria-selected="true" data-tab="corp">
+                  <span>Corporativo</span>
+                </button>
+                <button class="console-tab-btn" role="tab" aria-selected="false" data-tab="litig">
+                  <span>Litigio</span>
+                </button>
+                <button class="console-tab-btn" role="tab" aria-selected="false" data-tab="marcas">
+                  <span>Marcas</span>
+                </button>
+              </div>
+
+              <div class="console-main">
+                <div class="console-metric-card">
+                  <span class="metric-label">Respaldo Comercial</span>
+                  <div class="metric-value" id="dashboardMetricValue">98.4%</div>
+                  <span class="metric-sub">Índice de cobertura de riesgo</span>
+                </div>
+
+                <div class="console-chart-wrap">
+                  <svg class="console-chart-svg" viewBox="0 0 300 100" preserveAspectRatio="none">
+                    <line x1="0" y1="25" x2="300" y2="25" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                    <line x1="0" y1="50" x2="300" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                    <line x1="0" y1="75" x2="300" y2="75" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                    <path id="chartAreaPath" d="M 0 100 L 0 70 Q 75 40 150 50 T 300 20 L 300 100 Z" fill="url(#chartAreaGradient)" />
+                    <path id="chartLinePath" d="M 0 70 Q 75 40 150 50 T 300 20" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" />
+                    <defs>
+                      <linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.18" />
+                        <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="chart-points">
+                    <span class="chart-point" id="chartPoint1" style="left: 0%; bottom: 30%;"></span>
+                    <span class="chart-point" id="chartPoint2" style="left: 50%; bottom: 50%;"></span>
+                    <span class="chart-point" id="chartPoint3" style="left: 100%; bottom: 80%;"></span>
+                  </div>
+                </div>
+
+                <div class="console-grid">
+                  <div class="console-stat-box">
+                    <span class="stat-num" id="statContracts">142</span>
+                    <span class="stat-txt">Contratos Vigilados</span>
+                  </div>
+                  <div class="console-stat-box">
+                    <span class="stat-num" id="statAudits">100%</span>
+                    <span class="stat-txt">Cumplimiento</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -204,97 +269,11 @@
                   <strong>100%</strong>
                   <span>Confidencialidad</span>
                 </div>
-              </div>
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="horizontal-scroll-section" id="impacto">
-        <div class="sticky-wrapper">
-          <div class="horizontal-track" id="horizontalTrack">
-            <div class="scroll-panel panel-1">
-              <div class="layered-words" aria-hidden="true">
-                <span>RIGOR</span>
-                <span>CRITERIO</span>
-                <span>DEFENSA</span>
-              </div>
-              <div class="panel-content-layout">
-                <div class="panel-copy reveal">
-                  <p class="eyebrow">Estrategia y rigor</p>
-                  <h2 id="impactTitle" data-split-words>Criterio legal enfocado en la prevención y defensa.</h2>
-                  <p class="scroll-highlight">
-                    Diseñamos soluciones a la medida para mitigar riesgos, resolver controversias y dar certidumbre a sus proyectos comerciales e inversiones. Nuestra metodología se basa en la claridad y la acción inmediata.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 2: Diagnóstico -->
-            <div class="scroll-panel panel-2">
-              <div class="panel-content-layout">
-                <div class="panel-copy reveal">
-                  <p class="eyebrow">Fase 01</p>
-                  <h2 data-split-words>Diagnóstico detallado y oportuno.</h2>
-                  <p class="scroll-highlight">
-                    Analizamos a fondo su situación legal, revisamos minuciosamente sus documentos y detectamos posibles contingencias para actuar con celeridad desde el primer contacto.
-                  </p>
-                </div>
-                <div class="panel-visual">
-                  <article class="stack-card tilt-card">
-                    <i data-lucide="scan-search" aria-hidden="true"></i>
-                    <strong>Diagnóstico fino</strong>
-                    <p>Lectura rápida de riesgos, documentos y urgencias.</p>
-                    <small>Primer contacto</small>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 3: Planeación -->
-            <div class="scroll-panel panel-3">
-              <div class="panel-content-layout">
-                <div class="panel-copy reveal">
-                  <p class="eyebrow">Fase 02</p>
-                  <h2 data-split-words>Ruta estratégica personalizada.</h2>
-                  <p class="scroll-highlight">
-                    Diseñamos escenarios jurídicos claros con ventajas y riesgos medibles. Esto le permite tomar decisiones corporativas firmes e informadas con antelación.
-                  </p>
-                </div>
-                <div class="panel-visual">
-                  <article class="stack-card tilt-card">
-                    <i data-lucide="route" aria-hidden="true"></i>
-                    <strong>Ruta estratégica</strong>
-                    <p>Alternativas claras antes de iniciar una acción legal.</p>
-                    <small>Planeación</small>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 4: Ejecución -->
-            <div class="scroll-panel panel-4">
-              <div class="panel-content-layout">
-                <div class="panel-copy reveal">
-                  <p class="eyebrow">Fase 03</p>
-                  <h2 data-split-words>Defensa y ejecución sólida.</h2>
-                  <p class="scroll-highlight">
-                    Redactamos, litigamos y estructuramos cada instrumento legal con absoluta precisión y trazabilidad, manteniendo un reporte de avances constante.
-                  </p>
-                </div>
-                <div class="panel-visual">
-                  <article class="stack-card tilt-card">
-                    <i data-lucide="shield" aria-hidden="true"></i>
-                    <strong>Defensa ejecutable</strong>
-                    <p>Contratos, escritos y seguimiento con trazabilidad.</p>
-                    <small>Ejecución</small>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
       <section class="services section-pad" id="servicios" aria-labelledby="servicesTitle">
         <div class="section-heading reveal">
