@@ -373,6 +373,28 @@ textarea:focus-visible {
   isolation: isolate;
 }
 
+.hero-cursor-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(243, 193, 120, 0.12) 0%, rgba(103, 31, 45, 0.05) 55%, transparent 100%);
+  mix-blend-mode: screen;
+  filter: blur(50px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-panel,
+.hero-console-wrapper,
+.glass-lines,
+.ethereal-canvas {
+  transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
 .hero-image {
   position: absolute;
   inset: 0;

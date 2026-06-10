@@ -532,6 +532,91 @@ const initDashboard = () => {
   });
 };
 
+const initHeroParallax = () => {
+  const hero = document.querySelector(".hero");
+  if (!hero || reduceMotion) return;
+
+  const heroPanel = hero.querySelector(".hero-panel");
+  const consoleWrapper = hero.querySelector(".hero-console-wrapper");
+  const glassLines = hero.querySelector(".glass-lines");
+  const canvas = hero.querySelector("#etherealCanvas");
+  const glow = hero.querySelector("#heroCursorGlow");
+
+  if (heroPanel) {
+    heroPanel.addEventListener("animationend", () => {
+      heroPanel.style.animation = "none";
+    }, { once: true });
+  }
+  if (consoleWrapper) {
+    consoleWrapper.addEventListener("animationend", () => {
+      consoleWrapper.style.animation = "none";
+    }, { once: true });
+  }
+
+  hero.addEventListener("pointermove", (e) => {
+    const rect = hero.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Normalized position from -0.5 to 0.5
+    const px = (x / rect.width) - 0.5;
+    const py = (y / rect.height) - 0.5;
+
+    // Apply inline style transitions on pointer move
+    if (heroPanel) {
+      heroPanel.style.transform = `translate3d(${px * 24}px, ${py * 18}px, 0)`;
+    }
+    if (consoleWrapper) {
+      consoleWrapper.style.transform = `translate3d(${px * -16}px, ${py * -12}px, 0)`;
+    }
+    if (glassLines) {
+      glassLines.style.transform = `translate3d(${px * -40}px, ${py * -30}px, 0) scale(1.06)`;
+    }
+    if (canvas) {
+      canvas.style.transform = `translate3d(${px * -30}px, ${py * -22}px, 0)`;
+    }
+
+    // Glow positions
+    if (glow) {
+      glow.style.left = `${x}px`;
+      glow.style.top = `${y}px`;
+      glow.style.opacity = "1";
+    }
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    // Smoothly return to center
+    const transition = "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)";
+    if (heroPanel) {
+      heroPanel.style.transition = transition;
+      heroPanel.style.transform = "translate3d(0px, 0px, 0)";
+    }
+    if (consoleWrapper) {
+      consoleWrapper.style.transition = transition;
+      consoleWrapper.style.transform = "translate3d(0px, 0px, 0)";
+    }
+    if (glassLines) {
+      glassLines.style.transition = transition;
+      glassLines.style.transform = "translate3d(0px, 0px, 0) scale(1.06)";
+    }
+    if (canvas) {
+      canvas.style.transition = transition;
+      canvas.style.transform = "translate3d(0px, 0px, 0)";
+    }
+    if (glow) {
+      glow.style.opacity = "0";
+    }
+
+    // Clean up temporary transition override after it finishes
+    setTimeout(() => {
+      if (heroPanel) heroPanel.style.transition = "";
+      if (consoleWrapper) consoleWrapper.style.transition = "";
+      if (glassLines) glassLines.style.transition = "";
+      if (canvas) canvas.style.transition = "";
+    }, 500);
+  });
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
   initSplitWords();
@@ -548,4 +633,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initPhilosophyTabs();
   initServicesAccordion();
   initDashboard();
+  initHeroParallax();
 });
+
