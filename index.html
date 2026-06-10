@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zúñiga & Asociados S.C. | Despacho Jurídico en Querétaro</title>
+    <meta
+      name="description"
+      content="Despacho jurídico en Querétaro para empresas y personas que requieren estrategia legal, contratos, litigio, amparo, due diligence y protección de marca."
+    />
+    <meta name="theme-color" content="#101b30" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preload" href="assets/queretaro-hero.jpg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <svg class="liquid-filter" aria-hidden="true">
+      <filter id="liquidGlass">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.018" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header glass-shell" id="siteHeader">
+      <a class="brand" href="#inicio" aria-label="Inicio Zúñiga & Asociados">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" />
+        </span>
+        <span class="brand-copy">
+          <strong>Zúñiga & Asociados</strong>
+          <small>Despacho Jurídico</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Método</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a class="header-action magnetic" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer">
+        <i data-lucide="message-circle" aria-hidden="true"></i>
+        <span>WhatsApp</span>
+      </a>
+
+      <button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Método</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+      <a class="mobile-whatsapp" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer">
+        <i data-lucide="message-circle" aria-hidden="true"></i>
+        <span>Enviar WhatsApp</span>
+      </a>
+    </nav>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="heroTitle">
+        <img class="hero-image" src="assets/queretaro-hero.jpg" alt="Arquitectura histórica de Querétaro" width="2200" height="1532" />
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="glass-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-panel glass-shell reveal">
+            <p class="eyebrow">Despacho jurídico en Querétaro</p>
+            <h1 id="heroTitle">Estrategia legal clara para decisiones importantes.</h1>
+            <p class="hero-lede">
+              Asesoría corporativa, contratos, litigio administrativo, amparo y protección de marca con atención directa de socios.
+            </p>
+            <div class="hero-actions" aria-label="Acciones principales">
+              <a class="button button-primary magnetic" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20legal%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer">
+                <i data-lucide="calendar-check" aria-hidden="true"></i>
+                <span>Agendar consulta</span>
+              </a>
+              <a class="button button-glass magnetic" href="#servicios">
+                <i data-lucide="briefcase-business" aria-hidden="true"></i>
+                <span>Ver servicios</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-console glass-shell reveal" aria-label="Datos rápidos">
+            <div class="console-top">
+              <span class="live-dot"></span>
+              <span>consulta inicial disponible</span>
+            </div>
+            <div class="console-number">24h</div>
+            <p>Respuesta digital para solicitudes de asesoría y agenda por WhatsApp.</p>
+            <div class="mini-grid" aria-label="Áreas destacadas">
+              <span>Contratos</span>
+              <span>Amparo</span>
+              <span>Due diligence</span>
+              <span>Marcas</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-trust reveal" aria-label="Fortalezas del despacho">
+          <span>Confidencialidad</span>
+          <span>Rigor jurídico</span>
+          <span>Visión preventiva</span>
+        </div>
+      </section>
+
+      <section class="motion-ticker" aria-label="Servicios destacados">
+        <div class="ticker-track">
+          <span>Litigio administrativo</span>
+          <span>Contratos</span>
+          <span>Due diligence</span>
+          <span>Juicio de amparo</span>
+          <span>Registro de marcas</span>
+          <span>Asesoría corporativa</span>
+          <span>Litigio administrativo</span>
+          <span>Contratos</span>
+          <span>Due diligence</span>
+          <span>Juicio de amparo</span>
+          <span>Registro de marcas</span>
+          <span>Asesoría corporativa</span>
+        </div>
+      </section>
+
+      <section class="intro-section section-pad">
+        <div class="intro-grid">
+          <div class="section-kicker reveal">
+            <span>Enfoque</span>
+            <p>Empresas, directivos y personas que necesitan una respuesta legal firme, privada y bien estructurada.</p>
+          </div>
+          <div class="intro-copy reveal">
+            <h2>Un despacho para asuntos que no admiten improvisación.</h2>
+            <p>
+              La propuesta digital reorganiza la experiencia del despacho para que cada visitante entienda rápido qué hacen, cuándo contactarlos y por qué confiar. Menos fricción, más claridad y una presencia visual a la altura de una firma legal moderna.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="services section-pad" id="servicios" aria-labelledby="servicesTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Áreas de práctica</p>
+          <h2 id="servicesTitle">Servicios con ruta de acción.</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card glass-card tilt-card reveal">
+            <span class="service-number">01</span>
+            <i data-lucide="landmark" aria-hidden="true"></i>
+            <h3>Litigio administrativo</h3>
+            <p>Representación ante autoridades, recursos y tribunales con una estrategia documentada desde el inicio.</p>
+          </article>
+          <article class="service-card glass-card tilt-card reveal">
+            <span class="service-number">02</span>
+            <i data-lucide="file-check-2" aria-hidden="true"></i>
+            <h3>Contratos</h3>
+            <p>Redacción, revisión y negociación de instrumentos que protegen acuerdos, operaciones y patrimonio.</p>
+          </article>
+          <article class="service-card glass-card tilt-card reveal">
+            <span class="service-number">03</span>
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <h3>Juicio de amparo</h3>
+            <p>Defensa constitucional cuando una resolución o acto de autoridad afecta derechos o intereses clave.</p>
+          </article>
+          <article class="service-card glass-card tilt-card reveal">
+            <span class="service-number">04</span>
+            <i data-lucide="search-check" aria-hidden="true"></i>
+            <h3>Due diligence</h3>
+            <p>Revisión legal para inversiones, adquisiciones, sociedades, inmuebles y decisiones corporativas sensibles.</p>
+          </article>
+          <article class="service-card glass-card tilt-card reveal">
+            <span class="service-number">05</span>
+            <i data-lucide="badge-check" aria-hidden="true"></i>
+            <h3>Registro de marcas</h3>
+            <p>Protección de identidad comercial ante el IMPI, desde la búsqueda inicial hasta el seguimiento del trámite.</p>
+          </article>
+          <article class="service-card glass-card tilt-card reveal">
+            <span class="service-number">06</span>
+            <i data-lucide="building-2" aria-hidden="true"></i>
+            <h3>Asesoría corporativa</h3>
+            <p>Acompañamiento legal para decisiones empresariales, cumplimiento, gobierno corporativo y prevención de riesgos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="method section-pad" id="metodo" aria-labelledby="methodTitle">
+        <div class="method-intro reveal">
+          <p class="eyebrow">Método</p>
+          <h2 id="methodTitle">Del problema a una estrategia defendible.</h2>
+          <p>Un proceso claro reduce ansiedad, ordena documentos y permite avanzar con decisiones informadas.</p>
+        </div>
+
+        <div class="timeline" aria-label="Proceso de atención">
+          <article class="timeline-step reveal">
+            <span>01</span>
+            <h3>Diagnóstico inicial</h3>
+            <p>Se recopilan documentos, antecedentes y objetivos para identificar urgencia, riesgos y alternativas.</p>
+          </article>
+          <article class="timeline-step reveal">
+            <span>02</span>
+            <h3>Estrategia</h3>
+            <p>Se define una ruta legal con escenarios, costos de oportunidad y pasos concretos.</p>
+          </article>
+          <article class="timeline-step reveal">
+            <span>03</span>
+            <h3>Ejecución</h3>
+            <p>El despacho prepara escritos, contratos, gestiones o defensa, manteniendo comunicación directa.</p>
+          </article>
+          <article class="timeline-step reveal">
+            <span>04</span>
+            <h3>Seguimiento</h3>
+            <p>El cliente recibe actualización de avances y próximos movimientos sin perder visibilidad del asunto.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="experience section-pad" id="experiencia" aria-labelledby="experienceTitle">
+        <div class="experience-visual reveal">
+          <img src="assets/queretaro-hero.jpg" alt="Detalle arquitectónico de Querétaro" width="2200" height="1532" loading="lazy" />
+          <div class="visual-badge glass-shell">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span>Querétaro, México</span>
+          </div>
+        </div>
+        <div class="experience-copy reveal">
+          <p class="eyebrow">Presencia local</p>
+          <h2 id="experienceTitle">Una primera impresión que transmite criterio y confianza.</h2>
+          <p>
+            La nueva dirección visual conserva la seriedad legal de la marca, pero la presenta con una experiencia más veloz, moderna y memorable en móvil.
+          </p>
+          <div class="metrics">
+            <article class="metric glass-card">
+              <strong data-count="6">0</strong>
+              <p>Áreas legales principales</p>
+            </article>
+            <article class="metric glass-card">
+              <strong data-count="24">0</strong>
+              <p>Horas para responder solicitudes digitales</p>
+            </article>
+            <article class="metric glass-card">
+              <strong data-count="100">0</strong>
+              <p>Contacto directo visible</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="team section-pad" aria-labelledby="teamTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Socios fundadores</p>
+          <h2 id="teamTitle">Atención con nombre y responsabilidad.</h2>
+        </div>
+        <div class="team-grid">
+          <article class="profile glass-card tilt-card reveal">
+            <div class="profile-mark" aria-hidden="true">FZ</div>
+            <h3>Lic. Fernando Zúñiga</h3>
+            <p>Socio fundador</p>
+            <a href="mailto:fernando@zunigasociados.com">fernando@zunigasociados.com</a>
+          </article>
+          <article class="profile glass-card tilt-card reveal">
+            <div class="profile-mark" aria-hidden="true">JZ</div>
+            <h3>Lic. Jair Zúñiga</h3>
+            <p>Socio fundador</p>
+            <a href="mailto:jair@zunigasociados.com">jair@zunigasociados.com</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact section-pad" id="contacto" aria-labelledby="contactTitle">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Consulta inicial</p>
+          <h2 id="contactTitle">Cuéntenos qué necesita resolver.</h2>
+          <p>
+            El formulario prepara un mensaje directo a WhatsApp para que la conversación inicie con contexto.
+          </p>
+          <div class="contact-links">
+            <a href="tel:+524273777643">
+              <i data-lucide="phone" aria-hidden="true"></i>
+              <span>427 377 7643</span>
+            </a>
+            <a href="mailto:fernando@zunigasociados.com">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <span>fernando@zunigasociados.com</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form glass-shell reveal" id="contactForm">
+          <label>
+            <span>Nombre</span>
+            <input name="name" type="text" autocomplete="name" placeholder="Su nombre" required />
+          </label>
+          <label>
+            <span>Servicio</span>
+            <select name="service" required>
+              <option value="">Seleccione una opción</option>
+              <option>Contratos</option>
+              <option>Litigio administrativo</option>
+              <option>Juicio de amparo</option>
+              <option>Due diligence</option>
+              <option>Registro de marcas</option>
+              <option>Asesoría corporativa</option>
+            </select>
+          </label>
+          <label>
+            <span>Mensaje</span>
+            <textarea name="message" rows="5" placeholder="Describa brevemente su situación" required></textarea>
+          </label>
+          <button class="button button-primary magnetic" type="submit">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span>Enviar por WhatsApp</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="Zúñiga & Asociados Despacho Jurídico" width="320" height="320" />
+          <p>Soluciones legales con criterio, profundidad y seguimiento directo.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navegar</h4>
+          <a href="#servicios">Servicios</a>
+          <a href="#metodo">Método</a>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer-links">
+          <h4>Contacto</h4>
+          <a href="tel:+524273777643">427 377 7643</a>
+          <a href="mailto:fernando@zunigasociados.com">fernando@zunigasociados.com</a>
+          <a href="mailto:jair@zunigasociados.com">jair@zunigasociados.com</a>
+        </div>
+        <div class="footer-watermark glass-shell" aria-label="Marca de desarrollo">
+          <span>hecho por</span>
+          <strong>Blinq</strong>
+          <small>sys.status = <b>"operational"</b></small>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Zúñiga & Asociados S.C. Todos los derechos reservados.</p>
+        <a href="https://blinqoficial.com/" target="_blank" rel="noopener noreferrer">hecho por Blinq</a>
+      </div>
+    </footer>
+
+    <a class="floating-whatsapp magnetic" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+      <i data-lucide="message-circle" aria-hidden="true"></i>
+    </a>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Abriendo WhatsApp con su mensaje.</div>
+  </body>
+</html>
