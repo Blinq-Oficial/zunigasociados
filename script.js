@@ -1,724 +1,353 @@
-const header = document.querySelector("#siteHeader");
-const menuButton = document.querySelector(".menu-button");
-const mobileMenu = document.querySelector("#mobileMenu");
-const contactForm = document.querySelector("#contactForm");
-const year = document.querySelector("#year");
-const toast = document.querySelector("#toast");
+"use strict";
+
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const refreshIcons = () => {
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
+const initHeader = () => {
+  const header = $("#siteHeader");
+  if (!header) return;
+
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
 };
 
-const setScrollState = () => {
-  if (header) header.classList.toggle("scrolled", window.scrollY > 18);
-};
+const initMobileNav = () => {
+  const toggle = $("#menuToggle");
+  const nav = $("#mobileNav");
+  if (!toggle || !nav) return;
 
-const closeMobileMenu = () => {
-  if (!menuButton || !mobileMenu) return;
-  mobileMenu.classList.remove("open");
-  document.body.classList.remove("menu-open");
-  menuButton.setAttribute("aria-expanded", "false");
-  const icon = menuButton.querySelector("svg");
-  if (icon) icon.outerHTML = '<i data-lucide="menu" aria-hidden="true"></i>';
-  refreshIcons();
-};
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    nav.setAttribute("aria-hidden", String(!open));
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+  };
 
-const initMenu = () => {
-  if (!menuButton || !mobileMenu) return;
-
-  menuButton.addEventListener("click", () => {
-    const isOpen = mobileMenu.classList.toggle("open");
-    document.body.classList.toggle("menu-open", isOpen);
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    const iconName = isOpen ? "x" : "menu";
-    const icon = menuButton.querySelector("svg");
-    if (icon) icon.outerHTML = `<i data-lucide="${iconName}" aria-hidden="true"></i>`;
-    refreshIcons();
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  $$("a, button", nav).forEach((item) => item.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
   });
-
-  mobileMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMobileMenu);
-  });
-};
-
-const initSplitWords = () => {
-  document.querySelectorAll("[data-split-words]").forEach((element) => {
-    const text = element.textContent?.trim();
-    if (!text || element.dataset.wordsReady === "true") return;
-
-    element.textContent = "";
-    text.split(/\s+/).forEach((word, index) => {
-      const span = document.createElement("span");
-      span.className = "word";
-      span.style.setProperty("--word-index", index);
-      span.textContent = word;
-      element.appendChild(span);
-      if (index < text.split(/\s+/).length - 1) {
-        element.append(" ");
-      }
-    });
-    element.dataset.wordsReady = "true";
-  });
-};
-
-const initEtherealCanvas = () => {
-  const canvas = document.querySelector("#etherealCanvas");
-  const hero = document.querySelector(".hero");
-  if (!canvas || !hero || reduceMotion) return;
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const particles = [];
-  const beams = [];
-  const particleCount = 130;
-  const beamCount = 9;
-  let width = 0;
-  let height = 0;
-  let frameId;
-
-  const resize = () => {
-    const rect = hero.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-
-  const resetParticle = (particle) => {
-    particle.x = Math.random() * width;
-    particle.y = Math.random() * height;
-    particle.radius = Math.random() * 1.8 + 0.25;
-    particle.vx = (Math.random() - 0.5) * 0.18;
-    particle.vy = -(Math.random() * 0.28 + 0.04);
-    particle.alpha = Math.random() * 0.42 + 0.08;
-    particle.phase = Math.random() * Math.PI * 2;
-  };
-
-  const resetBeam = (beam, index) => {
-    beam.x = -width * 0.45 + index * (width / Math.max(1, beamCount - 2));
-    beam.y = height * (Math.random() * 0.8 + 0.05);
-    beam.speed = Math.random() * 0.38 + 0.18;
-    beam.width = Math.random() * 72 + 42;
-    beam.alpha = Math.random() * 0.13 + 0.06;
-    beam.phase = Math.random() * Math.PI * 2;
-  };
-
-  resize();
-
-  for (let i = 0; i < particleCount; i++) {
-    const particle = {};
-    resetParticle(particle);
-    particles.push(particle);
-  }
-
-  for (let i = 0; i < beamCount; i++) {
-    const beam = {};
-    resetBeam(beam, i);
-    beams.push(beam);
-  }
-
-  const draw = (time) => {
-    ctx.clearRect(0, 0, width, height);
-
-    const gradient = ctx.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, "rgba(243, 193, 120, 0.08)");
-    gradient.addColorStop(0.42, "rgba(255, 255, 255, 0.03)");
-    gradient.addColorStop(1, "rgba(127, 146, 125, 0.09)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.save();
-    ctx.translate(width * 0.52, height * 0.5);
-    ctx.rotate((-27 * Math.PI) / 180);
-    ctx.translate(-width * 0.52, -height * 0.5);
-
-    beams.forEach((beam, index) => {
-      beam.x += beam.speed;
-      beam.y += Math.sin(time * 0.001 + beam.phase) * 0.18;
-      if (beam.x > width * 1.28) resetBeam(beam, index);
-
-      const beamGradient = ctx.createLinearGradient(beam.x - beam.width, 0, beam.x + beam.width, 0);
-      beamGradient.addColorStop(0, "rgba(255,255,255,0)");
-      beamGradient.addColorStop(0.5, `rgba(255, 241, 214, ${beam.alpha})`);
-      beamGradient.addColorStop(1, "rgba(255,255,255,0)");
-
-      ctx.fillStyle = beamGradient;
-      ctx.fillRect(beam.x - beam.width, -height * 0.25, beam.width * 2, height * 1.5);
-    });
-    ctx.restore();
-
-    particles.forEach((particle) => {
-      particle.phase += 0.018;
-      particle.x += particle.vx + Math.sin(particle.phase) * 0.04;
-      particle.y += particle.vy;
-      if (particle.y < -12 || particle.x < -24 || particle.x > width + 24) resetParticle(particle);
-
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(255, 244, 226, ${particle.alpha * (0.65 + Math.sin(particle.phase) * 0.25)})`;
-      ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    frameId = requestAnimationFrame(draw);
-  };
-
-  frameId = requestAnimationFrame(draw);
-  window.addEventListener("resize", resize, { passive: true });
-
-  return () => {
-    window.removeEventListener("resize", resize);
-    cancelAnimationFrame(frameId);
-  };
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 980) setOpen(false);
+  }, { passive: true });
 };
 
 const initReveal = () => {
-  const items = document.querySelectorAll(".reveal");
-  if (!items.length || reduceMotion) {
-    items.forEach((item) => item.classList.add("visible"));
+  const targets = $$(".reveal");
+  if (!targets.length) return;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    targets.forEach((target) => target.classList.add("is-visible"));
     return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
-  );
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6%" });
 
-  items.forEach((item, index) => {
-    item.style.transitionDelay = `${Math.min(index % 5, 4) * 48}ms`;
-    observer.observe(item);
+  targets.forEach((target, index) => {
+    target.style.transitionDelay = `${Math.min(index % 3, 2) * 70}ms`;
+    observer.observe(target);
   });
 };
 
-const initActiveNav = () => {
-  const navLinks = document.querySelectorAll(".desktop-nav a");
-  const sections = [...navLinks]
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+const initScrollSpy = () => {
+  const links = $$(".desktop-nav a");
+  if (!links.length || !("IntersectionObserver" in window)) return;
 
-  if (!sections.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-        });
-      });
-    },
-    { threshold: 0.28 }
-  );
+  const sections = links.map((link) => $(link.getAttribute("href"))).filter(Boolean);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+    });
+  }, { rootMargin: "-35% 0px -55%", threshold: 0 });
 
   sections.forEach((section) => observer.observe(section));
 };
 
-const initCounters = () => {
-  const counters = document.querySelectorAll("[data-count]");
-  if (!counters.length) return;
+const consoleData = {
+  corporativo: {
+    score: 86,
+    metric: "Índice de blindaje estructural",
+    front: "Gobierno corporativo",
+    status: "Prevención activa",
+    line: "M0 132 C80 126 95 90 165 102 S265 68 330 74 S430 32 500 20",
+    area: "M0 132 C80 126 95 90 165 102 S265 68 330 74 S430 32 500 20 L500 150 L0 150Z"
+  },
+  litigio: {
+    score: 72,
+    metric: "Índice de control procesal",
+    front: "Acto de autoridad",
+    status: "Defensa prioritaria",
+    line: "M0 138 C70 120 110 136 170 92 S280 110 340 62 S430 58 500 34",
+    area: "M0 138 C70 120 110 136 170 92 S280 110 340 62 S430 58 500 34 L500 150 L0 150Z"
+  },
+  marcas: {
+    score: 91,
+    metric: "Índice de protección intangible",
+    front: "Disponibilidad registral",
+    status: "Vigilancia preventiva",
+    line: "M0 142 C75 130 110 106 168 110 S258 76 328 82 S414 46 500 18",
+    area: "M0 142 C75 130 110 106 168 110 S258 76 328 82 S414 46 500 18 L500 150 L0 150Z"
+  }
+};
 
-  const animate = (counter) => {
-    const target = Number(counter.dataset.count);
-    const duration = 1100;
-    const start = performance.now();
+const initLegalConsole = () => {
+  const consoleElement = $("[data-legal-console]");
+  if (!consoleElement) return;
 
-    const tick = (now) => {
-      const progressValue = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progressValue, 3);
-      const value = Math.round(target * eased);
-      counter.textContent = target === 100 && progressValue === 1 ? "100%" : value;
-      if (progressValue < 1) requestAnimationFrame(tick);
-    };
+  const tabs = $$("[data-area]", consoleElement);
+  const update = (area) => {
+    const data = consoleData[area];
+    if (!data) return;
 
-    requestAnimationFrame(tick);
+    $("#consoleScore").textContent = `${data.score}%`;
+    $("#consoleMetric").textContent = data.metric;
+    $("#consoleFront").textContent = data.front;
+    $("#consoleStatus").textContent = data.status;
+    $("#shieldMeter").style.width = `${data.score}%`;
+    $("#chartLine").setAttribute("d", data.line);
+    $("#chartArea").setAttribute("d", data.area);
+
+    tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.area === area)));
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animate(entry.target);
-          observer.unobserve(entry.target);
-        }
+  tabs.forEach((tab) => tab.addEventListener("click", () => update(tab.dataset.area)));
+};
+
+const initPractices = () => {
+  const list = $("[data-practice-list]");
+  if (!list) return;
+
+  $$(".practice-item", list).forEach((item) => {
+    const open = item.classList.contains("is-open");
+    $(".practice-trigger", item).setAttribute("aria-expanded", String(open));
+    const panel = $(".practice-panel", item);
+    panel.setAttribute("aria-hidden", String(!open));
+    panel.inert = !open;
+  });
+
+  $$(".practice-trigger", list).forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".practice-item");
+      const willOpen = !item.classList.contains("is-open");
+
+      $$(".practice-item", list).forEach((candidate) => {
+        candidate.classList.remove("is-open");
+        $(".practice-trigger", candidate).setAttribute("aria-expanded", "false");
+        const panel = $(".practice-panel", candidate);
+        panel.setAttribute("aria-hidden", "true");
+        panel.inert = true;
       });
-    },
-    { threshold: 0.42 }
-  );
 
-  counters.forEach((counter) => observer.observe(counter));
-};
-
-const initTilt = () => {
-  if (reduceMotion) return;
-
-  document.querySelectorAll(".tilt-card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      card.classList.add("tilting");
-      const rect = card.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const px = x / rect.width - 0.5;
-      const py = y / rect.height - 0.5;
-      card.style.setProperty("--rx", `${py * -5}deg`);
-      card.style.setProperty("--ry", `${px * 5}deg`);
-      card.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
-      card.style.setProperty("--my", `${(y / rect.height) * 100}%`);
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.classList.remove("tilting");
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-      card.style.setProperty("--mx", "35%");
-      card.style.setProperty("--my", "15%");
+      if (willOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+        const panel = $(".practice-panel", item);
+        panel.setAttribute("aria-hidden", "false");
+        panel.inert = false;
+      }
     });
   });
 };
 
-const initRipples = () => {
-  if (reduceMotion) return;
-
-  document.querySelectorAll(".button, .header-action").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      const rect = button.getBoundingClientRect();
-      const ripple = document.createElement("span");
-      ripple.className = "ripple";
-      ripple.style.left = `${event.clientX - rect.left}px`;
-      ripple.style.top = `${event.clientY - rect.top}px`;
-      button.appendChild(ripple);
-      window.setTimeout(() => ripple.remove(), 720);
-    });
-  });
+const needLabels = {
+  corporativa: "necesidad corporativa",
+  litigio: "litigio o acto de autoridad",
+  contratos: "contratos o negociación",
+  amparo: "protección constitucional"
 };
 
-const showToast = () => {
-  if (!toast) return;
-  toast.classList.add("show");
-  window.setTimeout(() => toast.classList.remove("show"), 2800);
+const urgencyLabels = {
+  preventiva: "sin plazo inmediato",
+  mes: "decisión durante este mes",
+  semana: "plazo dentro de 7 días",
+  horas: "plazo menor a 48 horas"
+};
+
+const impactLabels = {
+  operativo: "continuidad operativa",
+  patrimonial: "patrimonio o liquidez",
+  reputacional: "reputación y relaciones",
+  preventivo: "prevención documental"
+};
+
+const calculatePriority = ({ need, urgency, impact }) => {
+  const score = {
+    need: { corporativa: 2, litigio: 4, contratos: 2, amparo: 5 },
+    urgency: { preventiva: 1, mes: 2, semana: 4, horas: 5 },
+    impact: { preventivo: 1, reputacional: 3, patrimonial: 4, operativo: 5 }
+  };
+
+  const total = score.need[need] + score.urgency[urgency] + score.impact[impact];
+  if (total >= 11) {
+    return {
+      total,
+      level: "Crítica",
+      explanation: "La combinación de plazo, materia e impacto sugiere una revisión inmediata para preservar opciones procesales y evidencia."
+    };
+  }
+  if (total >= 7) {
+    return {
+      total,
+      level: "Preferente",
+      explanation: "El asunto merece una revisión prioritaria y una ruta documentada antes de ejecutar la siguiente decisión."
+    };
+  }
+  return {
+    total,
+    level: "Programable",
+    explanation: "El escenario parece preventivo. Es un buen momento para estructurar documentos y reducir exposición futura."
+  };
+};
+
+const initRiskWizard = () => {
+  const form = $("#riskWizard");
+  if (!form) return;
+
+  const steps = $$(".wizard-step", form);
+  const progressItems = $$(".wizard-progress li", form);
+  const progressBar = $("#wizardProgressBar");
+  const controls = $(".wizard-controls", form);
+  const back = $("#wizardBack");
+  const next = $("#wizardNext");
+  const error = $("#wizardError");
+  const result = $("#wizardResult");
+  const restart = $("#wizardRestart");
+  let currentStep = 1;
+
+  const showStep = (step) => {
+    currentStep = step;
+    steps.forEach((fieldset, index) => {
+      const active = index + 1 === step;
+      fieldset.hidden = !active;
+      fieldset.classList.toggle("is-active", active);
+    });
+    progressItems.forEach((item, index) => item.classList.toggle("is-active", index < step));
+    progressBar.style.width = `${(step / 3) * 100}%`;
+    back.disabled = step === 1;
+    next.innerHTML = step === 3 ? 'Ver prioridad <span aria-hidden="true">→</span>' : 'Continuar <span aria-hidden="true">→</span>';
+    error.textContent = "";
+  };
+
+  const selectedValue = (name) => form.elements[name].value;
+
+  const showResult = () => {
+    const answers = {
+      need: selectedValue("need"),
+      urgency: selectedValue("urgency"),
+      impact: selectedValue("impact")
+    };
+    const priority = calculatePriority(answers);
+    const summary = `${needLabels[answers.need]}, ${urgencyLabels[answers.urgency]} e impacto en ${impactLabels[answers.impact]}.`;
+
+    steps.forEach((step) => { step.hidden = true; });
+    controls.hidden = true;
+    error.textContent = "";
+    result.hidden = false;
+    progressBar.style.width = "100%";
+    $("#riskLevel").textContent = priority.level;
+    $("#riskScore").textContent = `${String(priority.total).padStart(2, "0")} / 15`;
+    $("#priorityMeter").style.width = `${Math.round((priority.total / 15) * 100)}%`;
+    $("#riskExplanation").textContent = priority.explanation;
+    $("#caseSummary").textContent = summary;
+    $("#riskCta").dataset.context = `Diagnóstico ${priority.level}: ${summary}`;
+    result.focus?.();
+  };
+
+  next.addEventListener("click", () => {
+    const names = ["need", "urgency", "impact"];
+    if (!selectedValue(names[currentStep - 1])) {
+      error.textContent = "Seleccione una opción para continuar.";
+      return;
+    }
+    if (currentStep < 3) showStep(currentStep + 1);
+    else showResult();
+  });
+
+  back.addEventListener("click", () => {
+    if (currentStep > 1) showStep(currentStep - 1);
+  });
+
+  restart.addEventListener("click", () => {
+    form.reset();
+    result.hidden = true;
+    controls.hidden = false;
+    showStep(1);
+  });
+
+  if (new URLSearchParams(window.location.search).has("self-test")) {
+    console.assert(calculatePriority({ need: "amparo", urgency: "horas", impact: "operativo" }).level === "Crítica", "Risk priority self-check failed");
+  }
+};
+
+const initDemoDialog = () => {
+  const dialog = $("#demoDialog");
+  const contextText = $("#demoDialogContext");
+  if (!dialog || !contextText) return;
+
+  const open = (context = "Esta interacción") => {
+    contextText.textContent = `${context}. El flujo original quedaría preclasificado, pero esta demostración no transmite información al despacho.`;
+    if (!dialog.open) dialog.showModal();
+  };
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-demo-contact]");
+    if (!trigger) return;
+    event.preventDefault();
+
+    const context = trigger.dataset.context || "Solicitud de contacto";
+    const service = $("#contactService");
+    const matchingOption = service ? [...service.options].find((option) => context.includes(option.textContent)) : null;
+    if (matchingOption) service.value = matchingOption.value;
+    open(context);
+  });
+
+  $$('[data-dialog-close]', dialog).forEach((button) => button.addEventListener("click", () => dialog.close()));
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 };
 
 const initContactForm = () => {
-  if (!contactForm) return;
+  const form = $("#contactForm");
+  const dialog = $("#demoDialog");
+  const contextText = $("#demoDialogContext");
+  if (!form || !dialog || !contextText) return;
 
-  contactForm.addEventListener("submit", (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const formData = new FormData(contactForm);
-    const name = formData.get("name");
-    const service = formData.get("service");
-    const message = formData.get("message");
-    const text = `Hola, soy ${name}. Me interesa una consulta sobre ${service}. ${message}`;
-    const url = `https://wa.me/524273777643?text=${encodeURIComponent(text)}`;
-    showToast();
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
-};
-
-let scrollHighlightTargets = [];
-
-const updateScrollEffects = () => {
-  const viewHeight = window.innerHeight;
-  const scrollY = window.scrollY;
-
-  // 1. Header scroll state
-  if (header) {
-    header.classList.toggle("scrolled", scrollY > 18);
-  }
-
-  // 2. Scroll Highlight Elements
-  if (scrollHighlightTargets.length && !reduceMotion) {
-    const triggerPoint = viewHeight * 0.85;
-    const endPoint = viewHeight * 0.35;
-
-    scrollHighlightTargets.forEach((target) => {
-      // Vertical scroll text highlighting
-      const rect = target.getBoundingClientRect();
-      let pct = (triggerPoint - rect.top) / (triggerPoint - endPoint);
-      pct = Math.max(0, Math.min(1, pct));
-      target.style.setProperty("--highlight-pct", pct);
-    });
-  }
-
-  // 3. Timeline SVG Progress Line
-  const timelineContainer = document.querySelector(".timeline-container");
-  const pathFill = document.querySelector("#timelinePathFill");
-  if (timelineContainer && pathFill) {
-    const rect = timelineContainer.getBoundingClientRect();
-    const triggerY = viewHeight * 0.8;
-    let pct = (triggerY - rect.top) / rect.height;
-    pct = Math.max(0, Math.min(1, pct));
-    const offset = 100 - pct * 100;
-    pathFill.style.strokeDashoffset = offset;
-  }
-};
-
-const initScrollEffects = () => {
-  scrollHighlightTargets = document.querySelectorAll(".scroll-highlight");
-
-  window.addEventListener("scroll", updateScrollEffects, { passive: true });
-  window.addEventListener("resize", updateScrollEffects, { passive: true });
-  updateScrollEffects();
-};
-
-const initPhilosophyTabs = () => {
-  const container = document.querySelector("#nosotros");
-  if (!container) return;
-
-  const tabButtons = container.querySelectorAll(".tab-btn");
-  const tabPanels = container.querySelectorAll(".tab-panel");
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.getAttribute("aria-controls");
-
-      // Deactivate all buttons
-      tabButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-
-      // Deactivate all panels
-      tabPanels.forEach((panel) => {
-        panel.classList.remove("active");
-      });
-
-      // Activate clicked button
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-
-      // Activate corresponding panel
-      const targetPanel = container.querySelector(`#${targetId}`);
-      if (targetPanel) {
-        targetPanel.classList.add("active");
-      }
-    });
-  });
-};
-
-const initServicesAccordion = () => {
-  const accordions = document.querySelectorAll(".service-accordion");
-  if (!accordions.length) return;
-
-  accordions.forEach((accordion) => {
-    const trigger = accordion.querySelector(".service-trigger");
-    const content = accordion.querySelector(".svc-content");
-
-    trigger.addEventListener("click", () => {
-      const isActive = accordion.classList.contains("active");
-
-      // Close all accordions first
-      accordions.forEach((acc) => {
-        acc.classList.remove("active");
-        acc.querySelector(".service-trigger").setAttribute("aria-expanded", "false");
-        const accContent = acc.querySelector(".svc-content");
-        accContent.style.height = "0px";
-        accContent.setAttribute("aria-hidden", "true");
-      });
-
-      // If it wasn't active, open it
-      if (!isActive) {
-        accordion.classList.add("active");
-        trigger.setAttribute("aria-expanded", "true");
-        content.style.height = `${content.scrollHeight}px`;
-        content.setAttribute("aria-hidden", "false");
-      }
-    });
-  });
-
-  // Handle window resize to adjust heights of open accordions dynamically
-  window.addEventListener("resize", () => {
-    accordions.forEach((acc) => {
-      if (acc.classList.contains("active")) {
-        const content = acc.querySelector(".svc-content");
-        content.style.height = `${content.scrollHeight}px`;
-      }
-    });
-  }, { passive: true });
-};
-
-const initDashboard = () => {
-  const dashboard = document.querySelector("#legalDashboard");
-  if (!dashboard) return;
-
-  const tabButtons = dashboard.querySelectorAll(".console-tab-btn");
-  const metricValue = dashboard.querySelector("#dashboardMetricValue");
-  const statContracts = dashboard.querySelector("#statContracts");
-  const statAudits = dashboard.querySelector("#statAudits");
-  const chartLine = dashboard.querySelector("#chartLinePath");
-  const chartArea = dashboard.querySelector("#chartAreaPath");
-  
-  const point1 = dashboard.querySelector("#chartPoint1");
-  const point2 = dashboard.querySelector("#chartPoint2");
-  const point3 = dashboard.querySelector("#chartPoint3");
-
-  const tabData = {
-    corp: {
-      value: "98.4%",
-      contracts: "142",
-      audits: "100%",
-      lineD: "M 0 70 Q 75 40 150 50 T 300 20",
-      areaD: "M 0 100 L 0 70 Q 75 40 150 50 T 300 20 L 300 100 Z",
-      p1: "30%", p2: "50%", p3: "80%"
-    },
-    litig: {
-      value: "92.8%",
-      contracts: "58",
-      audits: "99.2%",
-      lineD: "M 0 85 Q 75 80 150 40 T 300 10",
-      areaD: "M 0 100 L 0 85 Q 75 80 150 40 T 300 10 L 300 100 Z",
-      p1: "15%", p2: "60%", p3: "90%"
-    },
-    marcas: {
-      value: "100%",
-      contracts: "216",
-      audits: "100%",
-      lineD: "M 0 95 Q 75 60 150 30 T 300 5",
-      areaD: "M 0 100 L 0 95 Q 75 60 150 30 T 300 5 L 300 100 Z",
-      p1: "5%", p2: "70%", p3: "95%"
-    }
-  };
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tab = btn.dataset.tab;
-      const data = tabData[tab];
-      if (!data) return;
-
-      // Update active button state
-      tabButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-
-      // Animate text changes smoothly
-      [metricValue, statContracts, statAudits].forEach((el) => {
-        el.style.opacity = "0.3";
-      });
-
-      setTimeout(() => {
-        metricValue.textContent = data.value;
-        statContracts.textContent = data.contracts;
-        statAudits.textContent = data.audits;
-        
-        [metricValue, statContracts, statAudits].forEach((el) => {
-          el.style.opacity = "1";
-        });
-      }, 150);
-
-      // Update SVG path for chart
-      if (chartLine) chartLine.setAttribute("d", data.lineD);
-      if (chartArea) chartArea.setAttribute("d", data.areaD);
-
-      // Update points bottom offsets
-      if (point1) point1.style.bottom = data.p1;
-      if (point2) point2.style.bottom = data.p2;
-      if (point3) point3.style.bottom = data.p3;
-    });
-  });
-};
-
-const initHeroParallax = () => {
-  const hero = document.querySelector(".hero");
-  if (!hero || reduceMotion) return;
-
-  const heroPanel = hero.querySelector(".hero-panel");
-  const consoleWrapper = hero.querySelector(".hero-console-wrapper");
-  const glassLines = hero.querySelector(".glass-lines");
-  const canvas = hero.querySelector("#etherealCanvas");
-  const glow = hero.querySelector("#heroCursorGlow");
-
-  if (heroPanel) {
-    heroPanel.addEventListener("animationend", () => {
-      heroPanel.style.animation = "none";
-    }, { once: true });
-  }
-  if (consoleWrapper) {
-    consoleWrapper.addEventListener("animationend", () => {
-      consoleWrapper.style.animation = "none";
-    }, { once: true });
-  }
-
-  hero.addEventListener("pointermove", (e) => {
-    const rect = hero.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    // Normalized position from -0.5 to 0.5
-    const px = (x / rect.width) - 0.5;
-    const py = (y / rect.height) - 0.5;
-
-    // Apply inline style transitions on pointer move
-    if (heroPanel) {
-      heroPanel.style.transform = `translate3d(${px * 24}px, ${py * 18}px, 0)`;
-    }
-    if (consoleWrapper) {
-      consoleWrapper.style.transform = `translate3d(${px * -16}px, ${py * -12}px, 0)`;
-    }
-    if (glassLines) {
-      glassLines.style.transform = `translate3d(${px * -40}px, ${py * -30}px, 0) scale(1.06)`;
-    }
-    if (canvas) {
-      canvas.style.transform = `translate3d(${px * -30}px, ${py * -22}px, 0)`;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
     }
 
-    // Glow positions
-    if (glow) {
-      glow.style.left = `${x}px`;
-      glow.style.top = `${y}px`;
-      glow.style.opacity = "1";
-    }
-  });
-
-  hero.addEventListener("pointerleave", () => {
-    // Smoothly return to center
-    const transition = "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)";
-    if (heroPanel) {
-      heroPanel.style.transition = transition;
-      heroPanel.style.transform = "translate3d(0px, 0px, 0)";
-    }
-    if (consoleWrapper) {
-      consoleWrapper.style.transition = transition;
-      consoleWrapper.style.transform = "translate3d(0px, 0px, 0)";
-    }
-    if (glassLines) {
-      glassLines.style.transition = transition;
-      glassLines.style.transform = "translate3d(0px, 0px, 0) scale(1.06)";
-    }
-    if (canvas) {
-      canvas.style.transition = transition;
-      canvas.style.transform = "translate3d(0px, 0px, 0)";
-    }
-    if (glow) {
-      glow.style.opacity = "0";
-    }
-
-    // Clean up temporary transition override after it finishes
-    setTimeout(() => {
-      if (heroPanel) heroPanel.style.transition = "";
-      if (consoleWrapper) consoleWrapper.style.transition = "";
-      if (glassLines) glassLines.style.transition = "";
-      if (canvas) canvas.style.transition = "";
-    }, 500);
-  });
-};
-
-const initCustomCursor = () => {
-  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  if (isTouchDevice) return;
-
-  const container = document.querySelector("#customCursorContainer");
-  const dot = document.querySelector("#customCursorDot");
-  const ring = document.querySelector("#customCursorRing");
-  const trailDots = document.querySelectorAll(".cursor-trail-dot");
-
-  if (!container || !dot || !ring) return;
-
-  document.body.classList.add("has-custom-cursor");
-
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
-
-  const trailPoints = Array.from({ length: trailDots.length }, () => ({ x: -100, y: -100 }));
-
-  window.addEventListener("pointermove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    if (!container.classList.contains("active")) {
-      container.classList.add("active");
-    }
-  });
-
-  document.addEventListener("pointerleave", () => {
-    container.classList.remove("active");
-  });
-
-  document.addEventListener("pointerenter", () => {
-    container.classList.add("active");
-  });
-
-  const tick = () => {
-    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-
-    if (trailDots.length) {
-      trailPoints[0].x += (mouseX - trailPoints[0].x) * 0.35;
-      trailPoints[0].y += (mouseY - trailPoints[0].y) * 0.35;
-      trailDots[0].style.transform = `translate3d(${trailPoints[0].x}px, ${trailPoints[0].y}px, 0)`;
-
-      for (let i = 1; i < trailPoints.length; i++) {
-        trailPoints[i].x += (trailPoints[i - 1].x - trailPoints[i].x) * 0.35;
-        trailPoints[i].y += (trailPoints[i - 1].y - trailPoints[i].y) * 0.35;
-        trailDots[i].style.transform = `translate3d(${trailPoints[i].x}px, ${trailPoints[i].y}px, 0)`;
-      }
-    }
-
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-
-  const interactiveSelectors = "a, button, [role='button'], .console-tab-btn, .service-trigger, .tab-btn, input, textarea, select";
-  
-  const addHoverClass = () => document.body.classList.add("cursor-hover");
-  const removeHoverClass = () => document.body.classList.remove("cursor-hover");
-
-  document.querySelectorAll(interactiveSelectors).forEach((el) => {
-    el.addEventListener("pointerenter", addHoverClass);
-    el.addEventListener("pointerleave", removeHoverClass);
-  });
-
-  document.addEventListener("pointerover", (e) => {
-    const target = e.target;
-    if (target && target.closest(interactiveSelectors)) {
-      addHoverClass();
-    }
-  });
-
-  document.addEventListener("pointerout", (e) => {
-    const target = e.target;
-    if (target && target.closest(interactiveSelectors)) {
-      removeHoverClass();
-    }
+    const data = new FormData(form);
+    contextText.textContent = `Solicitud preclasificada: ${data.get("service")} · ${data.get("urgency")}. La demostración no almacena ni transmite los datos ingresados.`;
+    if (!dialog.open) dialog.showModal();
   });
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
-  initSplitWords();
-  refreshIcons();
-  initEtherealCanvas();
-  initMenu();
-  initReveal();
-  initActiveNav();
-  initCounters();
-  initTilt();
-  initRipples();
-  initContactForm();
-  initScrollEffects();
-  initPhilosophyTabs();
-  initServicesAccordion();
-  initDashboard();
-  initHeroParallax();
-  initCustomCursor();
-});
 
+  initHeader();
+  initMobileNav();
+  initReveal();
+  initScrollSpy();
+  initLegalConsole();
+  initPractices();
+  initRiskWizard();
+  initDemoDialog();
+  initContactForm();
+});

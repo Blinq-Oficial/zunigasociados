@@ -1,814 +1,543 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zúñiga & Asociados S.C. | Despacho Jurídico en Querétaro</title>
+    <title>Zúñiga & Asociados | Estrategia jurídica boutique en Querétaro</title>
     <meta
       name="description"
-      content="Despacho jurídico en Querétaro para empresas y personas que requieren estrategia legal, contratos, litigio, amparo, due diligence y protección de marca."
+      content="Despacho jurídico boutique en Querétaro. Estrategia corporativa, contratos, litigio administrativo, amparo, due diligence y propiedad intelectual con atención directa de socios."
     />
-    <meta name="theme-color" content="#101b30" />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta property="og:title" content="Zúñiga & Asociados | Estrategia jurídica boutique" />
+    <meta property="og:description" content="Claridad estratégica y defensa jurídica para decisiones de alto impacto." />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="assets/logo.png" />
-    <link rel="preload" href="assets/queretaro-hero.jpg" as="image" />
-    <link rel="stylesheet" href="styles.css?v=2.0.3" />
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
-    <script src="script.js?v=2.0.3" defer></script>
+    <link rel="preload" href="assets/queretaro-hero.jpg" as="image" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <link rel="stylesheet" href="styles.css?v=3.0.0" />
+    <script src="script.js?v=3.0.0" defer></script>
   </head>
-  <body>
-    <svg class="liquid-filter" aria-hidden="true">
-      <filter id="liquidGlass">
-        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.018" numOctaves="2" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
 
+  <body class="showcase-mode">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+    <aside class="showcase-bar" aria-label="Información de la demostración">
+      <div class="showcase-bar__identity">
+        <span class="showcase-bar__signal" aria-hidden="true"></span>
+        <strong>Blinq</strong>
+        <span>Experiencia demostrativa · Sector legal</span>
+      </div>
+      <a
+        class="showcase-bar__action"
+        href="https://wa.me/573112795688?text=Hola%20Blinq%2C%20vi%20la%20experiencia%20web%20para%20firmas%20legales%20y%20quiero%20una%20propuesta."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Quiero una experiencia así <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
 
-    <header class="site-header glass-shell" id="siteHeader">
-      <a class="brand" href="#inicio" aria-label="Inicio Zúñiga & Asociados">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="assets/logo.png" alt="" />
-        </span>
-        <span class="brand-copy">
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#inicio" aria-label="Zúñiga & Asociados, inicio">
+        <span class="brand__mark"><img src="assets/logo.png" alt="" width="48" height="48" /></span>
+        <span class="brand__text">
           <strong>Zúñiga & Asociados</strong>
-          <small>Despacho Jurídico</small>
+          <small>Despacho jurídico</small>
         </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#nosotros">Nosotros</a>
-        <a href="#servicios">Servicios</a>
+        <a href="#practicas">Prácticas</a>
+        <a href="#diagnostico">Diagnóstico</a>
         <a href="#metodo">Método</a>
-        <a href="#abogados">Abogados</a>
+        <a href="#socios">Socios</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
-      <a class="header-action magnetic" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer">
-        <i data-lucide="message-circle" aria-hidden="true"></i>
-        <span>WhatsApp</span>
-      </a>
+      <button class="header-cta" type="button" data-demo-contact data-context="Consulta estratégica">
+        Agendar consulta
+      </button>
 
-      <button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-        <i data-lucide="menu" aria-hidden="true"></i>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-controls="mobileNav"
+        aria-expanded="false"
+      >
+        <span></span><span></span>
       </button>
     </header>
 
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#metodo">Método</a>
-      <a href="#abogados">Abogados</a>
-      <a href="#contacto">Contacto</a>
-      <a class="mobile-whatsapp" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer">
-        <i data-lucide="message-circle" aria-hidden="true"></i>
-        <span>Enviar WhatsApp</span>
-      </a>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil" aria-hidden="true">
+      <span class="mobile-nav__eyebrow">Navegación</span>
+      <a href="#practicas">Prácticas <span>01</span></a>
+      <a href="#diagnostico">Diagnóstico <span>02</span></a>
+      <a href="#metodo">Método <span>03</span></a>
+      <a href="#socios">Socios <span>04</span></a>
+      <a href="#contacto">Contacto <span>05</span></a>
+      <button type="button" data-demo-contact data-context="Consulta desde menú móvil">Agendar consulta estratégica</button>
     </nav>
 
-    <main id="inicio">
-      <section class="hero" aria-labelledby="heroTitle">
-        <canvas class="ethereal-canvas" id="etherealCanvas" aria-hidden="true"></canvas>
-        <div class="hero-veil" aria-hidden="true"></div>
-        <div class="glass-lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="hero-cursor-glow" id="heroCursorGlow" aria-hidden="true"></div>
-
-        <div class="hero-layout">
-          <div class="hero-panel reveal">
-            <p class="eyebrow">Despacho jurídico en Querétaro</p>
-            <h1 id="heroTitle" data-split-words>Estrategia legal clara para decisiones importantes.</h1>
-            <p class="hero-lede">
-              Asesoría corporativa, contratos, litigio administrativo, amparo y protección de marca con atención directa de socios.
+    <main id="contenido">
+      <section class="hero" id="inicio" aria-labelledby="heroTitle">
+        <div class="hero__ambient" aria-hidden="true"></div>
+        <div class="hero__grid container">
+          <div class="hero__content reveal">
+            <p class="prestige-label"><span></span> Despacho jurídico boutique · Sede Querétaro</p>
+            <h1 id="heroTitle">Criterio jurídico para decisiones que <em>definen patrimonio.</em></h1>
+            <p class="hero__lead">
+              Estrategia corporativa, prevención de riesgos y defensa especializada con la atención directa de socios que entienden el impacto detrás de cada expediente.
             </p>
-            <div class="hero-actions" aria-label="Acciones principales">
-              <a class="button button-primary magnetic" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20legal%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer">
-                <i data-lucide="calendar-check" aria-hidden="true"></i>
-                <span>Agendar consulta</span>
-              </a>
-              <a class="button button-glass magnetic" href="#servicios">
-                <i data-lucide="briefcase-business" aria-hidden="true"></i>
-                <span>Ver servicios</span>
-              </a>
+            <div class="hero__actions">
+              <button class="button button--gold" type="button" data-demo-contact data-context="Consulta estratégica desde portada">
+                Agendar consulta estratégica <span aria-hidden="true">↗</span>
+              </button>
+              <a class="button button--quiet" href="#practicas">Explorar prácticas <span aria-hidden="true">↓</span></a>
+            </div>
+            <ul class="hero__credentials" aria-label="Atributos del despacho">
+              <li><span>01</span> Atención directa</li>
+              <li><span>02</span> Confidencialidad</li>
+              <li><span>03</span> Visión preventiva</li>
+            </ul>
+          </div>
+
+          <aside class="legal-console reveal" aria-label="Simulación interactiva de blindaje legal" data-legal-console>
+            <div class="legal-console__topline">
+              <div>
+                <span class="live-signal" aria-hidden="true"></span>
+                <span>Intelligence desk</span>
+              </div>
+              <small>Simulación conceptual</small>
+            </div>
+
+            <div class="legal-console__heading">
+              <p>Consola de certidumbre</p>
+              <strong id="consoleScore">86%</strong>
+              <span id="consoleMetric">Índice de blindaje estructural</span>
+            </div>
+
+            <div class="shield-meter" aria-hidden="true"><span id="shieldMeter"></span></div>
+
+            <div class="console-tabs" role="tablist" aria-label="Área jurídica simulada">
+              <button type="button" role="tab" aria-selected="true" data-area="corporativo">Corporativo</button>
+              <button type="button" role="tab" aria-selected="false" data-area="litigio">Litigio</button>
+              <button type="button" role="tab" aria-selected="false" data-area="marcas">Marcas</button>
+            </div>
+
+            <div class="console-chart" aria-hidden="true">
+              <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d4af37" stop-opacity=".24" />
+                    <stop offset="1" stop-color="#d4af37" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="chart-area" id="chartArea" d="M0 132 C80 126 95 90 165 102 S265 68 330 74 S430 32 500 20 L500 150 L0 150Z" />
+                <path class="chart-line" id="chartLine" d="M0 132 C80 126 95 90 165 102 S265 68 330 74 S430 32 500 20" />
+              </svg>
+            </div>
+
+            <dl class="console-stats">
+              <div><dt>Frente prioritario</dt><dd id="consoleFront">Gobierno corporativo</dd></div>
+              <div><dt>Estatus</dt><dd id="consoleStatus">Prevención activa</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="hero__foot container">
+          <p>El valor de una estrategia legal se mide antes de que el riesgo se materialice.</p>
+          <span aria-hidden="true">Scroll to explore</span>
+        </div>
+      </section>
+
+      <section class="trust-marquee" aria-label="Ámbitos de experiencia">
+        <div class="trust-marquee__track">
+          <span>Tribunales federales</span><i></i>
+          <span>Asesoría corporativa</span><i></i>
+          <span>Compliance empresarial</span><i></i>
+          <span>Arbitraje privado</span><i></i>
+          <span>Protección patrimonial</span><i></i>
+          <span>Tribunales federales</span><i></i>
+          <span>Asesoría corporativa</span><i></i>
+          <span>Compliance empresarial</span><i></i>
+          <span>Arbitraje privado</span><i></i>
+          <span>Protección patrimonial</span><i></i>
+        </div>
+      </section>
+
+      <section class="editorial-intro section" aria-labelledby="introTitle">
+        <div class="container editorial-intro__grid">
+          <div class="section-index reveal">
+            <span>01 / Posicionamiento</span>
+            <p>Asuntos complejos.<br />Respuestas precisas.</p>
+          </div>
+          <div class="editorial-intro__copy reveal">
+            <p class="eyebrow">Autoridad con criterio</p>
+            <h2 id="introTitle">No vendemos promesas. Construimos posiciones jurídicas <em>defendibles.</em></h2>
+            <div class="editorial-intro__body">
+              <p>Cada decisión se sostiene en análisis profundo, anticipación de escenarios y una ejecución documentada. El cliente entiende qué está en juego, qué ruta recomendamos y por qué.</p>
+              <blockquote>“La excelencia jurídica no se improvisa: se construye con estudio, experiencia y una ética profesional inquebrantable.”</blockquote>
             </div>
           </div>
-
-          <!-- Interactive Legal Dashboard Console -->
-          <div class="hero-console-wrapper reveal">
-            <div class="hero-console tilt-card" id="legalDashboard">
-              <div class="console-header">
-                <div class="console-title">
-                  <i data-lucide="shield-check" aria-hidden="true"></i>
-                  <span>Consola de Certidumbre</span>
-                </div>
-                <div class="live-dot-wrap">
-                  <span class="live-dot" aria-hidden="true"></span>
-                  <span class="live-label">Monitoreo Activo</span>
-                </div>
-              </div>
-              
-              <div class="console-tabs" role="tablist">
-                <button class="console-tab-btn active" role="tab" aria-selected="true" data-tab="corp">
-                  <span>Corporativo</span>
-                </button>
-                <button class="console-tab-btn" role="tab" aria-selected="false" data-tab="litig">
-                  <span>Litigio</span>
-                </button>
-                <button class="console-tab-btn" role="tab" aria-selected="false" data-tab="marcas">
-                  <span>Marcas</span>
-                </button>
-              </div>
-
-              <div class="console-main">
-                <div class="console-metric-card">
-                  <span class="metric-label">Respaldo Comercial</span>
-                  <div class="metric-value" id="dashboardMetricValue">98.4%</div>
-                  <span class="metric-sub">Índice de cobertura de riesgo</span>
-                </div>
-
-                <div class="console-chart-wrap">
-                  <svg class="console-chart-svg" viewBox="0 0 300 100" preserveAspectRatio="none">
-                    <line x1="0" y1="25" x2="300" y2="25" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-                    <line x1="0" y1="50" x2="300" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-                    <line x1="0" y1="75" x2="300" y2="75" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-                    <path id="chartAreaPath" d="M 0 100 L 0 70 Q 75 40 150 50 T 300 20 L 300 100 Z" fill="url(#chartAreaGradient)" />
-                    <path id="chartLinePath" d="M 0 70 Q 75 40 150 50 T 300 20" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" />
-                    <defs>
-                      <linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.18" />
-                        <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <div class="chart-points">
-                    <span class="chart-point" id="chartPoint1" style="left: 0%; bottom: 30%;"></span>
-                    <span class="chart-point" id="chartPoint2" style="left: 50%; bottom: 50%;"></span>
-                    <span class="chart-point" id="chartPoint3" style="left: 100%; bottom: 80%;"></span>
-                  </div>
-                </div>
-
-                <div class="console-grid">
-                  <div class="console-stat-box">
-                    <span class="stat-num" id="statContracts">142</span>
-                    <span class="stat-txt">Contratos Vigilados</span>
-                  </div>
-                  <div class="console-stat-box">
-                    <span class="stat-num" id="statAudits">100%</span>
-                    <span class="stat-txt">Cumplimiento</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-trust reveal" aria-label="Fortalezas del despacho">
-          <span>Confidencialidad</span>
-          <span>Rigor jurídico</span>
-          <span>Visión preventiva</span>
         </div>
       </section>
 
-      <section class="motion-ticker" aria-label="Servicios destacados">
-        <div class="ticker-track">
-          <span>Litigio administrativo</span>
-          <span>Contratos</span>
-          <span>Due diligence</span>
-          <span>Juicio de amparo</span>
-          <span>Registro de marcas</span>
-          <span>Asesoría corporativa</span>
-          <span>Litigio administrativo</span>
-          <span>Contratos</span>
-          <span>Due diligence</span>
-          <span>Juicio de amparo</span>
-          <span>Registro de marcas</span>
-          <span>Asesoría corporativa</span>
-        </div>
-      </section>
-
-      <section class="intro-section section-pad">
-        <div class="intro-grid">
-          <div class="section-kicker reveal">
-            <span>Enfoque</span>
-            <p>Empresas, directivos y personas que necesitan una respuesta legal firme, privada y bien estructurada.</p>
-          </div>
-          <div class="intro-copy reveal">
-            <h2>Un despacho para asuntos que no admiten improvisación.</h2>
-            <p class="scroll-highlight">
-              Ofrecemos un respaldo legal sólido construido sobre la base del rigor técnico y la confianza mutua. Nos convertimos en socios estratégicos para resguardar la tranquilidad jurídica de su empresa y de su familia.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="nosotros-section section-pad" id="nosotros" aria-labelledby="nosotrosTitle">
+      <section class="practices section" id="practicas" aria-labelledby="practicesTitle">
         <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Nosotros</p>
-            <h2 id="nosotrosTitle" data-split-words>Tradición jurídica. Visión contemporánea.</h2>
-          </div>
-
-          <div class="bento-grid">
-            <!-- Bento Card 1: Filosofía (Interactive Tabs) -->
-            <div class="bento-card bento-philosophy reveal">
-              <div class="card-kicker">Nuestra Filosofía</div>
-              <h3>El derecho como herramienta de transformación.</h3>
-              
-              <div class="tabs-nav" role="tablist">
-                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-rigor" id="btn-rigor">
-                  <span>I. Rigor Intelectual</span>
-                </button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-confianza" id="btn-confianza">
-                  <span>II. Confianza Mutua</span>
-                </button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-compromiso" id="btn-compromiso">
-                  <span>III. Compromiso</span>
-                </button>
-              </div>
-              
-              <div class="tabs-content">
-                <div class="tab-panel active" id="tab-rigor" role="tabpanel" aria-labelledby="btn-rigor">
-                  <p>Cada situación jurídica es única. Nuestro abordaje comienza por comprender a fondo el contexto antes de emitir cualquier opinión o trazar una ruta de acción legal.</p>
-                </div>
-                <div class="tab-panel" id="tab-confianza" role="tabpanel" aria-labelledby="btn-confianza">
-                  <p>Construimos vínculos jurídicos duraderos. Nuestros clientes no son números de expediente: son personas y empresas con objetivos reales que resguardar.</p>
-                </div>
-                <div class="tab-panel" id="tab-compromiso" role="tabpanel" aria-labelledby="btn-compromiso">
-                  <p>Nuestra orientación es siempre práctica y resolutiva. Cada decisión que tomamos está enfocada en maximizar la certidumbre y el beneficio de quien nos confía su tranquilidad.</p>
-                </div>
-              </div>
+          <header class="section-header reveal">
+            <div>
+              <p class="eyebrow">Áreas de práctica</p>
+              <h2 id="practicesTitle">Capacidad multidisciplinaria.<br /><em>Atención selectiva.</em></h2>
             </div>
+            <p>Intervenimos donde el riesgo operativo, patrimonial o reputacional exige una lectura jurídica más profunda.</p>
+          </header>
 
-            <!-- Bento Card 2: Pull Quote (Premium Glass) -->
-            <div class="bento-card bento-quote reveal">
-              <i data-lucide="quote" class="quote-icon" aria-hidden="true"></i>
-              <blockquote>
-                "La excelencia jurídica no se improvisa. Se construye con estudio, experiencia y una ética profesional inquebrantable."
-              </blockquote>
-              <cite>— Zúñiga & Asociados S.C.</cite>
-            </div>
-
-            <!-- Bento Card 3: Visión y Valores (Interactive Stats) -->
-            <div class="bento-card bento-vision reveal">
-              <div class="card-kicker">Nuestra Visión</div>
-              <h3>Un despacho de referencia.</h3>
-              <p>Aspiramos a ser el despacho de confianza para las empresas más importantes de la región, ofreciendo un servicio selecto donde preferimos tener menos clientes y servirles extraordinariamente bien.</p>
-              
-              <div class="bento-stats">
-                <div class="bento-stat">
-                  <strong>Querétaro</strong>
-                  <span>Sede del despacho</span>
-                </div>
-                <div class="bento-stat">
-                  <strong>Selecto</strong>
-                  <span>Modelo de práctica directo</span>
-                </div>
-                <div class="bento-stat">
-                  <strong>100%</strong>
-                  <span>Confidencialidad</span>
-                </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-      <section class="services section-pad" id="servicios" aria-labelledby="servicesTitle">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Áreas de práctica</p>
-          <h2 id="servicesTitle" data-split-words>Soluciones jurídicas de alto nivel.</h2>
-        </div>
-
-        <div class="services-list">
-          <!-- Servicio 1: Asesoramiento Legal -->
-          <article class="service-accordion reveal">
-            <button class="service-trigger" aria-expanded="false" aria-controls="svc-detail-1">
-              <span class="svc-num">01</span>
-              <div class="svc-main-info">
-                <h3>Asesoramiento Legal</h3>
-                <p>Consultoría jurídica integral y permanente para la prevención de contingencias y toma de decisiones.</p>
-              </div>
-              <i data-lucide="chevron-down" class="svc-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="svc-content" id="svc-detail-1" aria-hidden="true">
-              <div class="svc-content-inner">
-                <p>Acompañamos a nuestros clientes en la toma de decisiones estratégicas, anticipando riesgos y ofreciendo soluciones fundamentadas en derecho. Nos convertimos en asesores de confianza de su negocio o patrimonio familiar.</p>
-                <div class="svc-details-grid">
-                  <div class="svc-detail-col">
-                    <h4>Alcance y Aplicaciones</h4>
-                    <ul>
-                      <li>Consultoría corporativa permanente.</li>
-                      <li>Auditoría de cumplimiento regulatorio (Compliance).</li>
-                      <li>Prevención y mitigación de riesgos legales.</li>
-                    </ul>
+          <div class="practice-list" data-practice-list>
+            <article class="practice-item is-open reveal">
+              <button class="practice-trigger" type="button" aria-expanded="true" aria-controls="practice-1">
+                <span class="practice-number">01</span>
+                <span class="practice-title"><small>Estrategia preventiva</small> Asesoría corporativa</span>
+                <span class="practice-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="practice-panel" id="practice-1">
+                <div class="practice-panel__inner">
+                  <p>Acompañamiento permanente para consejos, accionistas y equipos directivos que necesitan decidir con certeza regulatoria y documental.</p>
+                  <div>
+                    <h3>Alcance procesal</h3>
+                    <ul><li>Gobierno corporativo</li><li>Compliance y regulación</li><li>Prevención de contingencias</li></ul>
                   </div>
-                  <div class="svc-detail-col">
-                    <h4>Beneficios Clave</h4>
-                    <ul>
-                      <li>Decisiones respaldadas con base legal sólida.</li>
-                      <li>Acompañamiento en juntas de consejo y negociaciones.</li>
-                      <li>Reducción activa de vulnerabilidades operativas.</li>
-                    </ul>
+                  <div>
+                    <h3>Entregables</h3>
+                    <ul><li>Opiniones legales ejecutivas</li><li>Matrices de riesgo</li><li>Protocolos de actuación</li></ul>
                   </div>
+                  <button type="button" class="text-link" data-demo-contact data-context="Asesoría corporativa">Consultar esta práctica <span>↗</span></button>
                 </div>
               </div>
-            </div>
-          </article>
-
-          <!-- Servicio 2: Realización de Contratos -->
-          <article class="service-accordion reveal">
-            <button class="service-trigger" aria-expanded="false" aria-controls="svc-detail-2">
-              <span class="svc-num">02</span>
-              <div class="svc-main-info">
-                <h3>Realización de Contratos</h3>
-                <p>Redacción, revisión y negociación de instrumentos jurídicos para salvaguardar acuerdos y patrimonio.</p>
-              </div>
-              <i data-lucide="chevron-down" class="svc-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="svc-content" id="svc-detail-2" aria-hidden="true">
-              <div class="svc-content-inner">
-                <p>Diseñamos contratos claros y equilibrados para regular transacciones civiles, mercantiles y laborales. Un contrato bien redactado es la mejor barrera contra pleitos costosos y malentendidos.</p>
-                <div class="svc-details-grid">
-                  <div class="svc-detail-col">
-                    <h4>Instrumentos Comunes</h4>
-                    <ul>
-                      <li>Compraventas y arrendamientos comerciales.</li>
-                      <li>Contratos de prestación de servicios y alianzas.</li>
-                      <li>Convenios de confidencialidad (NDA) y no competencia.</li>
-                    </ul>
-                  </div>
-                  <div class="svc-detail-col">
-                    <h4>Enfoque Técnico</h4>
-                    <ul>
-                      <li>Garantía de exigibilidad legal ante tribunales.</li>
-                      <li>Cláusulas penales y de resolución de disputas claras.</li>
-                      <li>Protección robusta contra incumplimientos.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Servicio 3: Due Diligence -->
-          <article class="service-accordion reveal">
-            <button class="service-trigger" aria-expanded="false" aria-controls="svc-detail-3">
-              <span class="svc-num">03</span>
-              <div class="svc-main-info">
-                <h3>Due Diligence</h3>
-                <p>Revisión y análisis legal profundo de activos, corporaciones y transacciones de alto valor.</p>
-              </div>
-              <i data-lucide="chevron-down" class="svc-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="svc-content" id="svc-detail-3" aria-hidden="true">
-              <div class="svc-content-inner">
-                <p>Realizamos investigaciones exhaustivas previas a adquisiciones corporativas, fusiones o inversiones inmobiliarias. Ofrecemos una radiografía completa de la situación jurídica para evitar sorpresas gravosas.</p>
-                <div class="svc-details-grid">
-                  <div class="svc-detail-col">
-                    <h4>Áreas de Auditoría</h4>
-                    <ul>
-                      <li>Situación corporativa y libros sociales.</li>
-                      <li>Propiedad de bienes e historial registral.</li>
-                      <li>Contingencias laborales, fiscales y litigios activos.</li>
-                    </ul>
-                  </div>
-                  <div class="svc-detail-col">
-                    <h4>Entregables</h4>
-                    <ul>
-                      <li>Reporte detallado de hallazgos y contingencias.</li>
-                      <li>Recomendaciones de saneamiento legal.</li>
-                      <li>Mapa estratégico para la toma de decisión final.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Servicio 4: Litigio Administrativo -->
-          <article class="service-accordion reveal">
-            <button class="service-trigger" aria-expanded="false" aria-controls="svc-detail-4">
-              <span class="svc-num">04</span>
-              <div class="svc-main-info">
-                <h3>Litigio Administrativo</h3>
-                <p>Defensa y representación ante dependencias de gobierno, multas, clausuras o resoluciones fiscales.</p>
-              </div>
-              <i data-lucide="chevron-down" class="svc-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="svc-content" id="svc-detail-4" aria-hidden="true">
-              <div class="svc-content-inner">
-                <p>Representamos a empresas ante instancias gubernamentales federales, estatales y municipales. Combatimos actos arbitrarios, multas improcedentes y determinaciones que afecten su actividad comercial.</p>
-                <div class="svc-details-grid">
-                  <div class="svc-detail-col">
-                    <h4>Áreas de Intervención</h4>
-                    <ul>
-                      <li>Impugnación de multas fiscales e IMSS.</li>
-                      <li>Defensa contra clausuras y revocaciones.</li>
-                      <li>Recursos de revocación y juicios de nulidad.</li>
-                    </ul>
-                  </div>
-                  <div class="svc-detail-col">
-                    <h4>Estrategia</h4>
-                    <ul>
-                      <li>Argumentación y análisis minucioso de fallas de procedimiento.</li>
-                      <li>Trámite expedito para la suspensión del acto.</li>
-                      <li>Seguimiento directo en tribunales federales y locales.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Servicio 5: Juicio de Amparo Indirecto -->
-          <article class="service-accordion reveal">
-            <button class="service-trigger" aria-expanded="false" aria-controls="svc-detail-5">
-              <span class="svc-num">05</span>
-              <div class="svc-main-info">
-                <h3>Juicio de Amparo Indirecto</h3>
-                <p>Protección y defensa constitucional de derechos fundamentales contra actos de autoridad.</p>
-              </div>
-              <i data-lucide="chevron-down" class="svc-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="svc-content" id="svc-detail-5" aria-hidden="true">
-              <div class="svc-content-inner">
-                <p>El amparo es la defensa máxima del ciudadano y la empresa. Activamos este recurso constitucional ante el Poder Judicial de la Federación cuando una ley, reglamento u orden judicial transgrede sus garantías constitucionales.</p>
-                <div class="svc-details-grid">
-                  <div class="svc-detail-col">
-                    <h4>Actos Combativos</h4>
-                    <ul>
-                      <li>Leyes o decretos inconstitucionales.</li>
-                      <li>Órdenes de aprehensión, congelamiento o embargo.</li>
-                      <li>Negativas arbitrarias de licencias y autorizaciones.</li>
-                    </ul>
-                  </div>
-                  <div class="svc-detail-col">
-                    <h4>Garantía Procesal</h4>
-                    <ul>
-                      <li>Solicitud inmediata de suspensión del acto reclamado.</li>
-                      <li>Redacción técnica basada en precedentes de la SCJN.</li>
-                      <li>Representación especializada en todas las etapas procesales.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Servicio 6: Registro de Marcas -->
-          <article class="service-accordion reveal">
-            <button class="service-trigger" aria-expanded="false" aria-controls="svc-detail-6">
-              <span class="svc-num">06</span>
-              <div class="svc-main-info">
-                <h3>Registro de Marcas</h3>
-                <p>Protección de activos intangibles y registro de propiedad industrial ante el IMPI.</p>
-              </div>
-              <i data-lucide="chevron-down" class="svc-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="svc-content" id="svc-detail-6" aria-hidden="true">
-              <div class="svc-content-inner">
-                <p>Su marca es el activo más valioso de su negocio. Llevamos a cabo el análisis de viabilidad, preparación del registro comercial y defensa legal ante objeciones para blindar su identidad frente a competidores.</p>
-                <div class="svc-details-grid">
-                  <div class="svc-detail-col">
-                    <h4>Servicios de Propiedad Industrial</h4>
-                    <ul>
-                      <li>Búsqueda de viabilidad fonética y de diseño.</li>
-                      <li>Registro de marcas, avisos e indicaciones comerciales.</li>
-                      <li>Defensa jurídica ante oposiciones o negativas de registro.</li>
-                    </ul>
-                  </div>
-                  <div class="svc-detail-col">
-                    <h4>Protección Activa</h4>
-                    <ul>
-                      <li>Vigilancia anual del registro para prevenir plagios.</li>
-                      <li>Litigio de infracciones y competencia desleal.</li>
-                      <li>Estructuración de licencias de uso y franquicias.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="method section-pad" id="metodo" aria-labelledby="methodTitle">
-        <div class="method-intro reveal">
-          <p class="eyebrow">Método</p>
-          <h2 id="methodTitle" data-split-words>Del problema a una estrategia defendible.</h2>
-          <p class="scroll-highlight">Un proceso claro reduce ansiedad, ordena documentos y permite avanzar con decisiones informadas.</p>
-        </div>
-
-        <div class="timeline-container">
-          <!-- Central Connecting Line (SVG) -->
-          <div class="timeline-line-container" aria-hidden="true">
-            <svg class="timeline-svg" viewBox="0 0 10 100" preserveAspectRatio="none">
-              <path d="M5 0 L5 100" class="timeline-path-bg" />
-              <path d="M5 0 L5 100" class="timeline-path-fill" id="timelinePathFill" />
-            </svg>
-          </div>
-
-          <div class="timeline-steps" aria-label="Proceso de atención jurídica">
-            <!-- Paso 1 -->
-            <div class="timeline-item reveal">
-              <div class="timeline-dot" aria-hidden="true">
-                <span>1</span>
-              </div>
-              <article class="timeline-card-wrapper">
-                <div class="timeline-card glass-card">
-                  <div class="step-num">Fase 01</div>
-                  <h3>Diagnóstico detallado</h3>
-                  <p>Analizamos a fondo su situación legal, revisamos minuciosamente sus documentos y detectamos posibles contingencias para actuar con celeridad desde el primer contacto.</p>
-                  <ul class="step-subtasks">
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Revisión de contratos y antecedentes</span></li>
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Identificación preliminar de urgencia</span></li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-
-            <!-- Paso 2 -->
-            <div class="timeline-item reveal">
-              <div class="timeline-dot" aria-hidden="true">
-                <span>2</span>
-              </div>
-              <article class="timeline-card-wrapper">
-                <div class="timeline-card glass-card">
-                  <div class="step-num">Fase 02</div>
-                  <h3>Ruta estratégica</h3>
-                  <p>Diseñamos escenarios jurídicos claros con ventajas y riesgos medibles. Esto le permite tomar decisiones corporativas firmes e informadas con antelación.</p>
-                  <ul class="step-subtasks">
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Estudio costo-beneficio de acciones</span></li>
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Propuesta de vías preventivas/correctivas</span></li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-
-            <!-- Paso 3 -->
-            <div class="timeline-item reveal">
-              <div class="timeline-dot" aria-hidden="true">
-                <span>3</span>
-              </div>
-              <article class="timeline-card-wrapper">
-                <div class="timeline-card glass-card">
-                  <div class="step-num">Fase 03</div>
-                  <h3>Ejecución y defensa</h3>
-                  <p>Redactamos, litigamos y estructuramos cada instrumento legal con absoluta precisión y trazabilidad, manteniendo un reporte de avances constante.</p>
-                  <ul class="step-subtasks">
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Elaboración de escritos y contratos finos</span></li>
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Litigio activo en tribunals y mediaciones</span></li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-
-            <!-- Paso 4 -->
-            <div class="timeline-item reveal">
-              <div class="timeline-dot" aria-hidden="true">
-                <span>4</span>
-              </div>
-              <article class="timeline-card-wrapper">
-                <div class="timeline-card glass-card">
-                  <div class="step-num">Fase 04</div>
-                  <h3>Seguimiento y cierre</h3>
-                  <p>El cliente recibe actualización constante de los expedientes y resultados. Cada etapa concluye con un análisis de lecciones aprendidas y blindaje final.</p>
-                  <ul class="step-subtasks">
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Reportes quincenales de avance</span></li>
-                    <li><i data-lucide="check" aria-hidden="true"></i><span>Archivo de expedientes con trazabilidad</span></li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="experience section-pad" id="experiencia" aria-labelledby="experienceTitle">
-        <div class="experience-visual reveal">
-          <img src="assets/queretaro-hero.jpg" alt="Detalle arquitectónico de Querétaro" width="2200" height="1532" loading="lazy" />
-          <div class="visual-badge glass-shell">
-            <i data-lucide="map-pin" aria-hidden="true"></i>
-            <span>Querétaro, México</span>
-          </div>
-        </div>
-        <div class="experience-copy reveal">
-          <p class="eyebrow">Presencia local</p>
-          <h2 id="experienceTitle" data-split-words>Una primera impresión que transmite criterio y confianza.</h2>
-          <p class="scroll-highlight">
-            La nueva dirección visual conserva la seriedad legal de la marca, pero la presenta con una experiencia más veloz, moderna y memorable en móvil.
-          </p>
-          <div class="metrics">
-            <article class="metric glass-card">
-              <strong data-count="6">0</strong>
-              <p>Áreas legales principales</p>
             </article>
-            <article class="metric glass-card">
-              <strong data-count="24">0</strong>
-              <p>Horas para responder solicitudes digitales</p>
+
+            <article class="practice-item reveal">
+              <button class="practice-trigger" type="button" aria-expanded="false" aria-controls="practice-2">
+                <span class="practice-number">02</span>
+                <span class="practice-title"><small>Blindaje de acuerdos</small> Contratos y negociación</span>
+                <span class="practice-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="practice-panel" id="practice-2">
+                <div class="practice-panel__inner">
+                  <p>Diseño, revisión y negociación de instrumentos civiles, mercantiles y laborales que protegen la operación antes de la firma.</p>
+                  <div><h3>Alcance procesal</h3><ul><li>Negociación estratégica</li><li>Relaciones comerciales</li><li>Convenios de confidencialidad</li></ul></div>
+                  <div><h3>Entregables</h3><ul><li>Contratos a la medida</li><li>Mapa de obligaciones</li><li>Matriz de cláusulas críticas</li></ul></div>
+                  <button type="button" class="text-link" data-demo-contact data-context="Contratos y negociación">Consultar esta práctica <span>↗</span></button>
+                </div>
+              </div>
             </article>
-            <article class="metric glass-card">
-              <strong data-count="100">0</strong>
-              <p>Contacto directo visible</p>
+
+            <article class="practice-item reveal">
+              <button class="practice-trigger" type="button" aria-expanded="false" aria-controls="practice-3">
+                <span class="practice-number">03</span>
+                <span class="practice-title"><small>Decisiones informadas</small> Due diligence</span>
+                <span class="practice-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="practice-panel" id="practice-3">
+                <div class="practice-panel__inner">
+                  <p>Revisión legal integral antes de adquirir, invertir, asociarse o reestructurar activos y compañías.</p>
+                  <div><h3>Alcance procesal</h3><ul><li>Operaciones M&amp;A</li><li>Auditoría societaria</li><li>Contingencias laborales</li></ul></div>
+                  <div><h3>Entregables</h3><ul><li>Red flag report</li><li>Data room indexado</li><li>Recomendación ejecutiva</li></ul></div>
+                  <button type="button" class="text-link" data-demo-contact data-context="Due diligence">Consultar esta práctica <span>↗</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="practice-item reveal">
+              <button class="practice-trigger" type="button" aria-expanded="false" aria-controls="practice-4">
+                <span class="practice-number">04</span>
+                <span class="practice-title"><small>Defensa frente a autoridad</small> Litigio administrativo</span>
+                <span class="practice-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="practice-panel" id="practice-4">
+                <div class="practice-panel__inner">
+                  <p>Defensa técnica ante actos, sanciones, créditos, clausuras o resoluciones emitidas por autoridades administrativas.</p>
+                  <div><h3>Alcance procesal</h3><ul><li>Recursos administrativos</li><li>Juicio de nulidad</li><li>Medidas cautelares</li></ul></div>
+                  <div><h3>Entregables</h3><ul><li>Estrategia contenciosa</li><li>Escritos y pruebas</li><li>Reporte de expediente</li></ul></div>
+                  <button type="button" class="text-link" data-demo-contact data-context="Litigio administrativo">Consultar esta práctica <span>↗</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="practice-item reveal">
+              <button class="practice-trigger" type="button" aria-expanded="false" aria-controls="practice-5">
+                <span class="practice-number">05</span>
+                <span class="practice-title"><small>Control constitucional</small> Juicio de amparo</span>
+                <span class="practice-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="practice-panel" id="practice-5">
+                <div class="practice-panel__inner">
+                  <p>Protección constitucional frente a leyes, resoluciones u órdenes de autoridad que vulneran derechos fundamentales.</p>
+                  <div><h3>Alcance procesal</h3><ul><li>Amparo indirecto</li><li>Suspensión del acto</li><li>Defensa constitucional</li></ul></div>
+                  <div><h3>Entregables</h3><ul><li>Demanda técnica</li><li>Incidente de suspensión</li><li>Seguimiento federal</li></ul></div>
+                  <button type="button" class="text-link" data-demo-contact data-context="Juicio de amparo">Consultar esta práctica <span>↗</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="practice-item reveal">
+              <button class="practice-trigger" type="button" aria-expanded="false" aria-controls="practice-6">
+                <span class="practice-number">06</span>
+                <span class="practice-title"><small>Activos intangibles</small> Marcas y propiedad intelectual</span>
+                <span class="practice-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="practice-panel" id="practice-6">
+                <div class="practice-panel__inner">
+                  <p>Protección, registro y defensa de la identidad comercial y los activos intangibles que sostienen el valor de una empresa.</p>
+                  <div><h3>Alcance procesal</h3><ul><li>Registro ante IMPI</li><li>Oposiciones y negativas</li><li>Licencias de uso</li></ul></div>
+                  <div><h3>Entregables</h3><ul><li>Búsqueda de viabilidad</li><li>Expediente de registro</li><li>Plan de vigilancia</li></ul></div>
+                  <button type="button" class="text-link" data-demo-contact data-context="Marcas y propiedad intelectual">Consultar esta práctica <span>↗</span></button>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="team section-pad" id="abogados" aria-labelledby="teamTitle">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Socios fundadores</p>
-          <h2 id="teamTitle" data-split-words>Atención con nombre y responsabilidad directa.</h2>
-        </div>
-        
-        <div class="attorneys-showcase">
-          <!-- Abogado 1: Fernando Zúñiga -->
-          <article class="attorney-profile reveal">
-            <div class="attorney-visual">
-              <div class="attorney-seal-wrap">
-                <div class="attorney-seal-monogram">FZ</div>
-                <div class="attorney-seal-caption">ZÚÑIGA & ASOCIADOS · SOCIO FUNDADOR</div>
-              </div>
-              <span class="attorney-id" aria-hidden="true">01</span>
+      <section class="risk-diagnostic section" id="diagnostico" aria-labelledby="diagnosticTitle">
+        <div class="risk-diagnostic__mesh" aria-hidden="true"></div>
+        <div class="container diagnostic-grid">
+          <div class="diagnostic-copy reveal">
+            <p class="eyebrow">Lead intelligence · 03 pasos</p>
+            <h2 id="diagnosticTitle">Diagnóstico rápido de <em>riesgo legal.</em></h2>
+            <p>Clasifique preliminarmente su asunto en menos de dos minutos. El resultado es orientativo y no sustituye una opinión jurídica formal.</p>
+            <div class="diagnostic-assurance">
+              <span aria-hidden="true">◇</span>
+              <p><strong>Información confidencial</strong> No incluya datos sensibles ni documentos en esta etapa.</p>
             </div>
-            
-            <div class="attorney-info">
-              <span class="attorney-subtitle">Socio Fundador</span>
-              <h3>Lic. Fernando Zúñiga</h3>
-              <hr class="attorney-line" />
-              
-              <p class="attorney-bio-p">
-                El Licenciado Fernando Zúñiga es abogado con formación sólida en derecho corporativo, administrativo y litigio. Su práctica se distingue por el rigor analítico, la precisión en la argumentación y una orientación constante hacia el resultado práctico y defendible.
-              </p>
-              
-              <p class="attorney-bio-p">
-                Ha representado a empresas y particulares en procedimientos complejos ante autoridades federales, estatales y municipales, con especial experiencia en materia contencioso-administrativa y amparo constitucional. Su trabajo se caracteriza por la atención directa y el compromiso total con cada asunto que asume.
-              </p>
-              
-              <div class="attorney-contact-row">
-                <a href="mailto:fernando@zunigasociados.com">
-                  <i data-lucide="mail" aria-hidden="true"></i>
-                  <span>fernando@zunigasociados.com</span>
-                </a>
-                <a href="tel:+524273777643">
-                  <i data-lucide="phone" aria-hidden="true"></i>
-                  <span>427 377 7643</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Divider -->
-          <div class="attorney-separator reveal" aria-hidden="true">
-            <span></span>
           </div>
 
-          <!-- Abogado 2: Jair Zúñiga -->
-          <article class="attorney-profile reveal reversed-layout">
-            <div class="attorney-visual">
-              <div class="attorney-seal-wrap">
-                <div class="attorney-seal-monogram">JZ</div>
-                <div class="attorney-seal-caption">ZÚÑIGA & ASOCIADOS · SOCIO FUNDADOR</div>
-              </div>
-              <span class="attorney-id" aria-hidden="true">02</span>
+          <form class="risk-wizard reveal" id="riskWizard" novalidate>
+            <div class="wizard-progress" aria-label="Progreso del diagnóstico">
+              <span id="wizardProgressBar"></span>
+              <ol><li class="is-active">Necesidad</li><li>Urgencia</li><li>Impacto</li></ol>
             </div>
-            
-            <div class="attorney-info">
-              <span class="attorney-subtitle">Socio Fundador</span>
-              <h3>Lic. Jair Zúñiga</h3>
-              <hr class="attorney-line" />
-              
-              <p class="attorney-bio-p">
-                El Licenciado Jair Zúñiga ejerce el derecho con una perspectiva preventiva y estratégica. Su área de mayor especialización abarca la elaboración de contratos, el derecho de propiedad intelectual y el asesoramiento jurídico corporativo integral.
-              </p>
-              
-              <p class="attorney-bio-p">
-                Su enfoque está orientado a proteger el patrimonio y los derechos de sus clientes antes de que surjan los conflictos. Trabaja bajo la convicción de que un buen instrumento jurídico es la mejor inversión que una empresa o persona puede realizar para garantizar estabilidad en el largo plazo.
-              </p>
-              
-              <div class="attorney-contact-row">
-                <a href="mailto:jair@zunigasociados.com">
-                  <i data-lucide="mail" aria-hidden="true"></i>
-                  <span>jair@zunigasociados.com</span>
-                </a>
-                <a href="tel:+524273777643">
-                  <i data-lucide="phone" aria-hidden="true"></i>
-                  <span>427 377 7643</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
 
-        <!-- Joint Quote Banner -->
-        <div class="attorneys-joint-quote reveal">
-          <blockquote>
-            "Juntos reunimos la experiencia y el criterio necesarios para atender con excelencia cada asunto que nuestros clientes nos confían."
-          </blockquote>
-          <cite>— Zúñiga & Asociados S.C.</cite>
+            <fieldset class="wizard-step is-active" data-step="1">
+              <legend>¿Qué necesita proteger o resolver?</legend>
+              <p>Seleccione el frente principal.</p>
+              <div class="choice-grid choice-grid--two">
+                <label><input type="radio" name="need" value="corporativa" /><span><b>01</b><strong>Corporativa</strong><small>Gobierno, socios o regulación</small></span></label>
+                <label><input type="radio" name="need" value="litigio" /><span><b>02</b><strong>Litigio</strong><small>Conflicto o acto de autoridad</small></span></label>
+                <label><input type="radio" name="need" value="contratos" /><span><b>03</b><strong>Contratos</strong><small>Acuerdo, negociación o incumplimiento</small></span></label>
+                <label><input type="radio" name="need" value="amparo" /><span><b>04</b><strong>Amparo</strong><small>Protección constitucional urgente</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="wizard-step" data-step="2" hidden>
+              <legend>¿Cuándo requiere tomar una decisión?</legend>
+              <p>El horizonte temporal modifica la prioridad.</p>
+              <div class="choice-grid">
+                <label><input type="radio" name="urgency" value="preventiva" /><span><strong>Sin plazo inmediato</strong><small>Busco prevenir o estructurar</small></span></label>
+                <label><input type="radio" name="urgency" value="mes" /><span><strong>Durante este mes</strong><small>Existe una decisión próxima</small></span></label>
+                <label><input type="radio" name="urgency" value="semana" /><span><strong>En los próximos 7 días</strong><small>Hay un plazo o negociación activa</small></span></label>
+                <label><input type="radio" name="urgency" value="horas" /><span><strong>En menos de 48 horas</strong><small>Acto, audiencia o vencimiento crítico</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="wizard-step" data-step="3" hidden>
+              <legend>¿Cuál es el impacto principal?</legend>
+              <p>Elija el efecto más relevante para usted.</p>
+              <div class="choice-grid">
+                <label><input type="radio" name="impact" value="operativo" /><span><strong>Continuidad operativa</strong><small>La actividad puede detenerse</small></span></label>
+                <label><input type="radio" name="impact" value="patrimonial" /><span><strong>Patrimonio o liquidez</strong><small>Existe una exposición económica</small></span></label>
+                <label><input type="radio" name="impact" value="reputacional" /><span><strong>Reputación y relaciones</strong><small>Puede afectar confianza o mercado</small></span></label>
+                <label><input type="radio" name="impact" value="preventivo" /><span><strong>Prevención documental</strong><small>Quiero robustecer mi posición</small></span></label>
+              </div>
+            </fieldset>
+
+            <section class="wizard-result" id="wizardResult" aria-live="polite" tabindex="-1" hidden>
+              <p class="wizard-result__label">Prioridad preliminar</p>
+              <div class="wizard-result__score"><strong id="riskLevel">Preferente</strong><span id="riskScore">08 / 15</span></div>
+              <div class="priority-meter" aria-hidden="true"><span id="priorityMeter"></span></div>
+              <p id="riskExplanation"></p>
+              <div class="case-summary"><small>Resumen preclasificado</small><p id="caseSummary"></p></div>
+              <button class="button button--gold" id="riskCta" type="button" data-demo-contact data-context="Diagnóstico legal preclasificado">Enviar caso preclasificado <span>↗</span></button>
+              <button class="wizard-restart" id="wizardRestart" type="button">Reiniciar diagnóstico</button>
+            </section>
+
+            <p class="wizard-error" id="wizardError" role="alert" aria-live="assertive"></p>
+            <div class="wizard-controls">
+              <button class="wizard-back" id="wizardBack" type="button" disabled>Anterior</button>
+              <button class="wizard-next" id="wizardNext" type="button">Continuar <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
         </div>
       </section>
 
-      <section class="contact section-pad" id="contacto" aria-labelledby="contactTitle">
-        <div class="contact-copy reveal">
-          <p class="eyebrow">Consulta inicial</p>
-          <h2 id="contactTitle" data-split-words>Cuéntenos qué necesita resolver.</h2>
-          <p class="scroll-highlight">
-            El formulario prepara un mensaje directo a WhatsApp para que la conversación inicie con contexto.
-          </p>
-          <div class="contact-links">
-            <a href="tel:+524273777643">
-              <i data-lucide="phone" aria-hidden="true"></i>
-              <span>427 377 7643</span>
-            </a>
-            <a href="mailto:fernando@zunigasociados.com">
-              <i data-lucide="mail" aria-hidden="true"></i>
-              <span>fernando@zunigasociados.com</span>
-            </a>
+      <section class="method section" id="metodo" aria-labelledby="methodTitle">
+        <div class="container">
+          <header class="section-header reveal">
+            <div><p class="eyebrow">Método de intervención</p><h2 id="methodTitle">De la incertidumbre a una ruta <em>documentada.</em></h2></div>
+            <p>Cuatro fases conectadas reducen ruido, ordenan prioridades y mantienen visible el estado de cada decisión.</p>
+          </header>
+
+          <ol class="method-timeline">
+            <li class="reveal">
+              <span class="method-number">01</span><i aria-hidden="true"></i>
+              <div><small>Discovery</small><h3>Auditoría preliminar</h3><p>Contexto, documentación, actores, plazos y exposición. Separamos hechos críticos de supuestos.</p><ul><li>Mapa inicial de riesgo</li><li>Checklist documental</li></ul></div>
+            </li>
+            <li class="reveal">
+              <span class="method-number">02</span><i aria-hidden="true"></i>
+              <div><small>Decision</small><h3>Estrategia procesal</h3><p>Diseñamos escenarios comparables, ruta recomendada y criterios objetivos para decidir.</p><ul><li>Opciones y consecuencias</li><li>Prioridades de actuación</li></ul></div>
+            </li>
+            <li class="reveal">
+              <span class="method-number">03</span><i aria-hidden="true"></i>
+              <div><small>Execution</small><h3>Ejecución blindada</h3><p>Instrumentos, escritos y negociaciones se ejecutan con trazabilidad, evidencia y control de calidad.</p><ul><li>Defensa y negociación</li><li>Expediente estructurado</li></ul></div>
+            </li>
+            <li class="reveal">
+              <span class="method-number">04</span><i aria-hidden="true"></i>
+              <div><small>Control</small><h3>Monitoreo continuo</h3><p>Seguimiento ejecutivo, alertas de plazo y ajustes estratégicos conforme evoluciona el asunto.</p><ul><li>Reporte periódico</li><li>Blindaje posterior</li></ul></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="partners section" id="socios" aria-labelledby="partnersTitle">
+        <div class="container">
+          <header class="section-header reveal">
+            <div><p class="eyebrow">Socios fundadores</p><h2 id="partnersTitle">Responsabilidad directa.<br /><em>Criterio con nombre.</em></h2></div>
+            <p>El asunto no se diluye entre intermediarios. Cada estrategia mantiene supervisión directa de los socios.</p>
+          </header>
+
+          <div class="partner-grid">
+            <article class="partner-card reveal">
+              <div class="partner-card__portrait" aria-hidden="true"><span>FZ</span><small>Socio · 01</small></div>
+              <div class="partner-card__body">
+                <p>Socio fundador</p><h3>Lic. Fernando Zúñiga</h3>
+                <blockquote>“Precisión técnica al servicio de una decisión práctica.”</blockquote>
+                <dl><div><dt>Especialidad</dt><dd>Corporativo · Administrativo · Amparo</dd></div><div><dt>Experiencia</dt><dd>Procedimientos ante autoridades federales, estatales y municipales</dd></div><div><dt>Cédula profesional</dt><dd>Verificación documental disponible en consulta</dd></div></dl>
+                <button type="button" class="text-link" data-demo-contact data-context="Contacto con Fernando Zúñiga">Contacto directo <span>↗</span></button>
+              </div>
+            </article>
+
+            <article class="partner-card reveal">
+              <div class="partner-card__portrait" aria-hidden="true"><span>JZ</span><small>Socio · 02</small></div>
+              <div class="partner-card__body">
+                <p>Socio fundador</p><h3>Lic. Jair Zúñiga</h3>
+                <blockquote>“La mejor defensa comienza antes de que exista el conflicto.”</blockquote>
+                <dl><div><dt>Especialidad</dt><dd>Contratos · Propiedad intelectual · Corporativo</dd></div><div><dt>Experiencia</dt><dd>Estructuración preventiva y protección de activos empresariales</dd></div><div><dt>Cédula profesional</dt><dd>Verificación documental disponible en consulta</dd></div></dl>
+                <button type="button" class="text-link" data-demo-contact data-context="Contacto con Jair Zúñiga">Contacto directo <span>↗</span></button>
+              </div>
+            </article>
           </div>
         </div>
+      </section>
 
-        <form class="contact-form glass-shell reveal" id="contactForm">
-          <label>
-            <span>Nombre</span>
-            <input name="name" type="text" autocomplete="name" placeholder="Su nombre" required />
-          </label>
-          <label>
-            <span>Servicio</span>
-            <select name="service" required>
-              <option value="">Seleccione una opción</option>
-              <option>Contratos</option>
-              <option>Litigio administrativo</option>
-              <option>Juicio de amparo</option>
-              <option>Due diligence</option>
-              <option>Registro de marcas</option>
-              <option>Asesoría corporativa</option>
-            </select>
-          </label>
-          <label>
-            <span>Mensaje</span>
-            <textarea name="message" rows="5" placeholder="Describa brevemente su situación" required></textarea>
-          </label>
-          <button class="button button-primary magnetic" type="submit">
-            <i data-lucide="send" aria-hidden="true"></i>
-            <span>Enviar por WhatsApp</span>
-          </button>
-        </form>
+      <section class="local-presence" aria-labelledby="presenceTitle">
+        <div class="local-presence__image reveal">
+          <img src="assets/queretaro-hero.jpg" alt="Arquitectura histórica de Querétaro" width="2200" height="1532" loading="lazy" />
+          <span>Querétaro · México</span>
+        </div>
+        <div class="local-presence__copy reveal">
+          <p class="eyebrow">Presencia local · Visión empresarial</p>
+          <h2 id="presenceTitle">Cercanía para entender el contexto. Alcance para defender la posición.</h2>
+          <p>Una práctica jurídica construida desde Querétaro para empresas y personas que exigen seguimiento directo, privacidad y rigor en cada interacción.</p>
+          <dl><div><dt>06</dt><dd>Prácticas articuladas</dd></div><div><dt>01</dt><dd>Punto de responsabilidad</dd></div><div><dt>Privada</dt><dd>Confidencialidad como estándar</dd></div></dl>
+        </div>
+      </section>
+
+      <section class="contact section" id="contacto" aria-labelledby="contactTitle">
+        <div class="contact__mesh" aria-hidden="true"></div>
+        <div class="container contact-grid">
+          <div class="contact-copy reveal">
+            <p class="eyebrow">Admisión de asuntos</p>
+            <h2 id="contactTitle">Una conversación privada puede cambiar la ruta.</h2>
+            <p>Comparta únicamente el contexto indispensable. La relación abogado-cliente inicia después de una confirmación expresa de aceptación del asunto.</p>
+            <div class="contact-direct">
+              <span>Atención en Querétaro</span>
+              <a href="tel:+524273777643" data-demo-contact data-context="Llamada al despacho">+52 427 377 7643</a>
+              <a href="mailto:fernando@zunigasociados.com" data-demo-contact data-context="Correo al despacho">fernando@zunigasociados.com</a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <div class="floating-field">
+              <input id="contactName" name="name" type="text" autocomplete="name" placeholder=" " required />
+              <label for="contactName">Nombre completo</label>
+            </div>
+            <div class="floating-field">
+              <input id="contactPhone" name="phone" type="tel" autocomplete="tel" placeholder=" " required />
+              <label for="contactPhone">Teléfono o WhatsApp</label>
+            </div>
+            <div class="floating-field floating-field--select">
+              <select id="contactService" name="service" required>
+                <option value="" selected disabled>Seleccione una práctica</option>
+                <option>Asesoría corporativa</option><option>Contratos y negociación</option><option>Due diligence</option><option>Litigio administrativo</option><option>Juicio de amparo</option><option>Marcas y propiedad intelectual</option>
+              </select>
+              <label for="contactService">Área de interés</label>
+            </div>
+            <div class="floating-field floating-field--select">
+              <select id="contactUrgency" name="urgency" required>
+                <option value="" selected disabled>Seleccione la prioridad</option><option>Preventiva</option><option>Durante este mes</option><option>En los próximos 7 días</option><option>En menos de 48 horas</option>
+              </select>
+              <label for="contactUrgency">Urgencia</label>
+            </div>
+            <div class="floating-field floating-field--wide">
+              <textarea id="contactMessage" name="message" rows="4" placeholder=" " required></textarea>
+              <label for="contactMessage">Contexto esencial del asunto</label>
+            </div>
+            <label class="confidentiality-check floating-field--wide">
+              <input type="checkbox" name="privacy" required />
+              <span>Acepto compartir esta información para una revisión inicial. Entiendo que el envío no crea por sí mismo una relación abogado-cliente.</span>
+            </label>
+            <button class="button button--gold floating-field--wide" type="submit">Solicitar revisión confidencial <span>↗</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="blinq-signature" id="blinq" aria-labelledby="blinqTitle">
+        <div class="container blinq-signature__grid">
+          <div class="reveal">
+            <p class="eyebrow">Concepto digital por Blinq</p>
+            <h2 id="blinqTitle">La autoridad de una firma también se percibe <em>antes de la primera llamada.</em></h2>
+          </div>
+          <div class="blinq-signature__action reveal">
+            <p>Esta experiencia demuestra cómo convertir conocimiento complejo en una presencia digital clara, diferenciada y orientada a conversaciones de valor.</p>
+            <a href="https://wa.me/573112795688?text=Hola%20Blinq%2C%20vi%20la%20experiencia%20web%20para%20firmas%20legales%20y%20quiero%20una%20propuesta." target="_blank" rel="noopener noreferrer">Diseñemos la de tu firma <span>↗</span></a>
+          </div>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="assets/logo.png" alt="Zúñiga & Asociados Despacho Jurídico" width="320" height="320" />
-          <p>Soluciones legales con criterio, profundidad y seguimiento directo.</p>
-        </div>
-        <div class="footer-links">
-          <h4>Navegar</h4>
-          <a href="#servicios">Servicios</a>
-          <a href="#metodo">Método</a>
-          <a href="#experiencia">Experiencia</a>
-          <a href="#contacto">Contacto</a>
-        </div>
-        <div class="footer-links">
-          <h4>Contacto</h4>
-          <a href="tel:+524273777643">427 377 7643</a>
-          <a href="mailto:fernando@zunigasociados.com">fernando@zunigasociados.com</a>
-          <a href="mailto:jair@zunigasociados.com">jair@zunigasociados.com</a>
-        </div>
-        <div class="footer-watermark glass-shell" aria-label="Marca de desarrollo">
-          <span>hecho por</span>
-          <strong>Blinq</strong>
-          <small>sys.status = <b>"operational"</b></small>
-        </div>
+      <div class="container footer-grid">
+        <div class="footer-brand"><img src="assets/logo.png" alt="Zúñiga & Asociados" width="72" height="72" /><p>Rigor jurídico.<br />Criterio estratégico.</p></div>
+        <div><h2>Navegación</h2><a href="#practicas">Prácticas</a><a href="#diagnostico">Diagnóstico</a><a href="#metodo">Método</a><a href="#socios">Socios</a></div>
+        <div><h2>Contacto</h2><a href="tel:+524273777643" data-demo-contact data-context="Llamada desde pie de página">427 377 7643</a><a href="mailto:fernando@zunigasociados.com" data-demo-contact data-context="Correo desde pie de página">fernando@zunigasociados.com</a><span>Querétaro, México</span></div>
+        <div class="footer-note"><span>Demo concept</span><strong>Blinq</strong><p>Diseño · Desarrollo · Estrategia digital</p></div>
       </div>
-      <div class="footer-bottom">
-        <p>© <span id="year"></span> Zúñiga & Asociados S.C. Todos los derechos reservados.</p>
-        <a href="https://blinqoficial.com/" target="_blank" rel="noopener noreferrer">hecho por Blinq</a>
-      </div>
+      <div class="container footer-bottom"><p>© <span id="year"></span> Zúñiga & Asociados S.C.</p><p>Experiencia conceptual · No recibe consultas legales</p></div>
     </footer>
 
-    <a class="floating-whatsapp magnetic" href="https://wa.me/524273777643?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20con%20Z%C3%BA%C3%B1iga%20%26%20Asociados." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
-      <i data-lucide="message-circle" aria-hidden="true"></i>
-    </a>
+    <button class="floating-whatsapp" type="button" data-demo-contact data-context="WhatsApp corporativo" aria-label="Abrir contacto por WhatsApp">
+      <span class="floating-whatsapp__badge">Respuesta prioritaria</span>
+      <b>WA</b>
+    </button>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">Abriendo WhatsApp con su mensaje.</div>
-
-    <!-- Custom Cursor & Trails -->
-    <div class="custom-cursor-container" id="customCursorContainer">
-      <div class="custom-cursor" id="customCursorDot"></div>
-      <div class="custom-cursor-ring" id="customCursorRing"></div>
-      <div class="cursor-trail-dot" style="--i: 0"></div>
-      <div class="cursor-trail-dot" style="--i: 1"></div>
-      <div class="cursor-trail-dot" style="--i: 2"></div>
-      <div class="cursor-trail-dot" style="--i: 3"></div>
-      <div class="cursor-trail-dot" style="--i: 4"></div>
-      <div class="cursor-trail-dot" style="--i: 5"></div>
-      <div class="cursor-trail-dot" style="--i: 6"></div>
-      <div class="cursor-trail-dot" style="--i: 7"></div>
-    </div>
+    <dialog class="demo-dialog" id="demoDialog" aria-labelledby="demoDialogTitle">
+      <button class="demo-dialog__close" type="button" data-dialog-close aria-label="Cerrar">×</button>
+      <span class="demo-dialog__mark">B</span>
+      <p class="eyebrow">Experiencia demostrativa</p>
+      <h2 id="demoDialogTitle">El flujo de contacto está presentado como muestra.</h2>
+      <p id="demoDialogContext">Este sitio no recibe consultas legales ni transmite información al despacho.</p>
+      <div class="demo-dialog__actions">
+        <a href="https://wa.me/573112795688?text=Hola%20Blinq%2C%20vi%20la%20experiencia%20web%20para%20firmas%20legales%20y%20quiero%20una%20propuesta." target="_blank" rel="noopener noreferrer">Hablar con Blinq <span>↗</span></a>
+        <button type="button" data-dialog-close>Seguir explorando</button>
+      </div>
+    </dialog>
   </body>
 </html>
